@@ -16,7 +16,7 @@ export function AuthShell({
       <div className="w-full max-w-sm md:max-w-xl rounded-2xl border border-border bg-card p-6 sm:p-8">
         <Image
           src="/logo.png"
-          alt="PCCG logo"
+          alt="FBC Ojodu logo"
           width={56}
           height={56}
           className="mx-auto"

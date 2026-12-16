@@ -64,7 +64,7 @@ export function AddMemberDialog() {
           <Card className="space-y-4">
             <label className="flex cursor-pointer items-start gap-3 text-sm">
               <input type="checkbox" name="isFirstTimeVisitor" className="mt-0.5 h-4 w-4 accent-[var(--primary)]" />
-              <span>This member is visiting PCCG for the first time.</span>
+              <span>This member is visiting FBC Ojodu for the first time.</span>
             </label>
             <label className="flex cursor-pointer items-start gap-3 text-sm">
               <input type="checkbox" name="receiveUpdates" className="mt-0.5 h-4 w-4 accent-[var(--primary)]" />

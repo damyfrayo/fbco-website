@@ -52,7 +52,7 @@
   --spacing-container: var(--container-spacing);
   --animate-scroll: scroll 60s linear infinite;
 
-  /* PCCG brand palette - sampled from the church logo */
+  /* Brand palette: navy, blue and gold (kept from the original design) */
   --color-navy-950: #0a0a28;
   --color-navy-900: #11103a; /* logo ring */
   --color-navy-800: #1b1a52;

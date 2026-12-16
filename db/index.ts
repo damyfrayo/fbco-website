@@ -119,15 +119,6 @@ async function ensureNewTables(client: { query: (q: string) => Promise<unknown> 
       "revoked_at" timestamp with time zone,
       "created_at" timestamp with time zone DEFAULT now() NOT NULL
     )`,
-    // Swap the old stock event photos for real church photos (no-op once done)
-    `UPDATE "events" SET "image_url" = CASE "image_url"
-      WHEN '/images/sample/choir.jpg' THEN '/images/church/women-worship.webp'
-      WHEN '/images/sample/worship.jpg' THEN '/images/church/worship-wide.webp'
-      WHEN '/images/sample/prayer.jpg' THEN '/images/church/prayer-night.webp'
-      WHEN '/images/sample/youth.jpg' THEN '/images/church/celebration.webp'
-      WHEN '/images/sample/outreach.jpg' THEN '/images/church/welcome.webp'
-      ELSE '/images/church/sunday-service.webp' END
-     WHERE "image_url" LIKE '/images/sample/%'`,
   ];
   for (const q of statements) {
     try {

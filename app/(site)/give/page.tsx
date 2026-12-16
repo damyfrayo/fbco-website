@@ -6,9 +6,9 @@ import { getSetting } from "@/lib/settings";
 
 export const metadata = {
   title: "Give",
-  description: "Give to Prayer Centre Church of God, Indianapolis. Ways to give online and in person to support the work of the ministry.",
+  description: "Give to First Baptist Church, Ojodu. Ways to give online and in person to support the work of the ministry.",
   alternates: { canonical: "/give" },
-  openGraph: { type: "website", siteName: "Prayer Centre Church of God Indianapolis", images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Prayer Centre Church of God, Indianapolis" }], title: "Give | PCCG Indianapolis", description: "Give to Prayer Centre Church of God, Indianapolis. Ways to give online and in person to support the work of the ministry.", url: "/give" },
+  openGraph: { type: "website", siteName: "First Baptist Church, Ojodu", images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "First Baptist Church, Ojodu" }], title: "Give | FBC Ojodu", description: "Give to First Baptist Church, Ojodu. Ways to give online and in person to support the work of the ministry.", url: "/give" },
 };
 export const dynamic = "force-dynamic";
 
@@ -26,7 +26,7 @@ export default async function GivePage() {
         <div className="relative mx-auto w-full max-w-7xl">
           <BlurReveal>
             <h1 className="max-w-4xl font-display text-[clamp(3.25rem,8vw,8rem)] leading-[0.92]">
-              Give to <span className="text-highlight">PCCG Indianapolis</span>
+              Give to <span className="text-highlight">FBC Ojodu</span>
             </h1>
           </BlurReveal>
           <BlurReveal>

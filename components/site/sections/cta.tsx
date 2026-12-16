@@ -2,25 +2,17 @@ import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { BlurReveal } from "@/components/effects/blur-reveal";
 import { TransitionLink } from "@/components/animations/page-transition";
-import { GATHERINGS, US_FLAG } from "@/lib/content";
+import { gathering } from "@/lib/content";
 import { siteImages } from "@/lib/site-images-server";
 import { siteConfig } from "@/lib/site";
 
-/** Closing call to action: navy, a faint US flag in the backdrop, and the resident pastor welcoming you in. */
+/** Closing call to action: navy, with the Senior Pastor welcoming you in. */
 export default async function Cta() {
   const img = await siteImages();
-  const sunday = GATHERINGS[0];
-  const { headPastor } = siteConfig.leaders;
+  const sunday = gathering("sunday-service");
+  const { seniorPastor } = siteConfig.leaders;
   return (
     <section className="dark relative overflow-hidden border-b border-border bg-background text-foreground">
-      <Image
-        src={US_FLAG}
-        alt=""
-        fill
-        sizes="100vw"
-        aria-hidden
-        className="pointer-events-none object-cover opacity-[0.09] grayscale"
-      />
       <div className="relative z-10 container mx-auto grid items-end gap-10 px-container pt-24 md:pt-32 lg:grid-cols-[1fr_auto]">
         <div className="pb-24 md:pb-32">
           <BlurReveal>
@@ -56,7 +48,7 @@ export default async function Cta() {
         <div className="relative hidden h-[min(62vh,540px)] w-[min(34vw,440px)] lg:block">
           <Image
             src={img("home.cta")}
-            alt={`${headPastor.title} ${headPastor.name}`}
+            alt={`${seniorPastor.title} ${seniorPastor.name}`}
             fill
             sizes="500px"
             className="object-contain object-bottom"

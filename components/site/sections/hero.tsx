@@ -11,7 +11,7 @@ import { ArrowRight, PlayCircle } from "lucide-react";
 import { InteractiveParticles } from "@/components/effects/interactive-particles";
 import { TransitionLink } from "@/components/animations/page-transition";
 import {
-  GENERAL_OVERSEER_CUTOUT,
+  HERO_CUTOUT,
   HERO_HEADLINE,
   HERO_IMAGES,
   HERO_TAGLINE,
@@ -75,11 +75,11 @@ function ImageColumn({
 /**
  * Full-bleed hero (reference: thelightnationchurch.com, celebrationchurch.org):
  * scrolling photo wall in the background under a navy veil, a centred headline with one
- * coloured phrase, and two pill buttons. Keeps the particles and the faint General Overseer.
+ * coloured phrase, and two pill buttons. Keeps the particles and a faint portrait of the Senior Pastor.
  */
 export default function Hero({
   photos = DEFAULT_PHOTOS,
-  cutout = GENERAL_OVERSEER_CUTOUT,
+  cutout = HERO_CUTOUT,
 }: {
   photos?: string[];
   cutout?: string;
@@ -113,7 +113,7 @@ export default function Hero({
         className="pointer-events-none absolute inset-0 bg-[#0a0a28]/70"
       />
 
-      {/* 3. The General Overseer (Baba), on the far left, blended into the navy */}
+      {/* 3. The Senior Pastor, on the far left, blended into the navy */}
       <motion.div
         style={{ opacity }}
         aria-hidden
@@ -147,7 +147,7 @@ export default function Hero({
 
         <div className="mt-10 md:mt-20 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
           <a
-            href="https://www.youtube.com/@PCCGTV"
+            href="https://www.youtube.com/channel/UCmPRCkZ8MwmS4kn-u_UnKKQ"
             target="_blank"
             rel="noopener noreferrer"
             className="group inline-flex h-13 items-center gap-3 rounded-full bg-primary px-4 text-xs font-bold tracking-[0.2em] text-primary-foreground uppercase transition-transform hover:-translate-y-0.5 sm:h-14 sm:px-9 sm:text-sm"

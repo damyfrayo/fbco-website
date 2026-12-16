@@ -5,14 +5,19 @@
  * instead. See db/schema.ts and lib/settings.ts.
  */
 export const siteConfig = {
-  name: "Prayer Centre Church of God",
-  shortName: "PCCG Indianapolis",
-  location: "Indianapolis, Indiana, USA",
-  tagline: "Worldwide",
+  name: "First Baptist Church, Ojodu",
+  shortName: "FBC Ojodu",
+  location: "Ojodu, Lagos, Nigeria",
+  /** Used after the church name, which already includes "Ojodu". */
+  region: "Lagos, Nigeria",
+  /** The church's nickname, used as a short tagline. */
+  tagline: "The Loving People",
+  founded: "27 April 1980",
+  /** Affiliation shown in the footer. */
+  affiliation: "Nigerian Baptist Convention",
   leaders: {
-    generalOverseer: { title: "Prophet", name: "Samson Oluwamodede" },
-    goWife: { title: "Lady Evangelist", name: "Olajumoke Oluwamodede" },
-    headPastor: { title: "Pastor", name: "Victor Oluwamodede" },
+    seniorPastor: { title: "Rev'd Dr.", name: "Godwin Samson Ayandare" },
+    pastorWife: { title: "Pastor (Mrs)", name: "Ruth Ayandare" },
   },
 } as const;
 
@@ -35,6 +40,6 @@ export const QUICK_NAV = [
   { name: "Book counseling", href: "/counseling", note: "Talk to a pastor" },
   { name: "Give online", href: "/give", note: "Support the ministry" },
   { name: "Register as a member", href: "/join", note: "Stay connected" },
-  { name: "Watch online", href: "https://www.youtube.com/@PCCGTV", note: "PCCG TV on YouTube", external: true },
-  { name: "PCCG Worldwide", href: "https://prayercentrechurchofgod.org", note: "Our headquarters", external: true },
+  { name: "Watch online", href: "https://www.youtube.com/channel/UCmPRCkZ8MwmS4kn-u_UnKKQ", note: "FBC Ojodu on YouTube", external: true },
+  { name: "Nigerian Baptist Convention", href: "https://www.nigerianbaptist.org", note: "Our convention", external: true },
 ] as const;

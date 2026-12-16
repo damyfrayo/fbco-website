@@ -13,7 +13,7 @@ export const dynamic = "force-dynamic";
 export default async function AdminLoginPage() {
   if (await getCurrentAdmin()) redirect("/admin");
   return (
-    <AuthShell title="Admin sign in" subtitle="PCCG Indianapolis">
+    <AuthShell title="Admin sign in" subtitle="FBC Ojodu">
       <SignInForm />
       <p className="mt-5 text-center text-xs text-muted-foreground">Access is by invitation only.</p>
     </AuthShell>

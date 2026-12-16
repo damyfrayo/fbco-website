@@ -145,7 +145,7 @@ export function JoinForm({ formToken }: { formToken: string }) {
             defaultChecked={v.isFirstTimeVisitor === true}
             className="h-5 w-5 accent-[var(--primary)]"
           />
-          <span>This is my first time at PCCG</span>
+          <span>This is my first time at FBC Ojodu</span>
         </label>
         <label className="flex cursor-pointer items-center gap-3">
           <input

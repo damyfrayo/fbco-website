@@ -17,15 +17,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const event = await getPublishedEvent(slug);
   if (!event) return { title: "Event not found", robots: { index: false } };
   const d = formatEventDate(event.startsAt);
-  const description = (event.summary || `${event.title} at Prayer Centre Church of God, Indianapolis.`).slice(0, 155);
+  const description = (event.summary || `${event.title} at First Baptist Church, Ojodu.`).slice(0, 155);
   return {
     title: event.title,
     description: `${d.full}, ${d.time}. ${description}`.slice(0, 160),
     alternates: { canonical: `/events/${slug}` },
     openGraph: {
       type: "website",
-      siteName: "Prayer Centre Church of God Indianapolis",
-      title: `${event.title} | PCCG Indianapolis`,
+      siteName: "First Baptist Church, Ojodu",
+      title: `${event.title} | FBC Ojodu`,
       description,
       url: `/events/${slug}`,
       images: [{ url: event.image, alt: event.title }],

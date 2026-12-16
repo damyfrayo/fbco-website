@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 
-const DEFAULT_WORDS = ["Prayer", "Worship", "The Word", "Deliverance", "Family", "Indianapolis"];
+const DEFAULT_WORDS = ["The Gospel", "Worship", "The Word", "Prayer", "Family", "Ojodu"];
 
 /**
  * Scrolling "tape" band (reference: joincci.org). Pure CSS marquee, slightly tilted,

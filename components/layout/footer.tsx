@@ -18,18 +18,19 @@ export default async function Footer() {
             <span className="font-display text-lg">{siteConfig.shortName}</span>
           </div>
           <p className="max-w-xs text-sm text-muted-foreground">
-            {siteConfig.name} {siteConfig.tagline}, {siteConfig.location}.
+            {siteConfig.name}, {siteConfig.region}. {siteConfig.tagline}.
           </p>
           <p className="max-w-xs text-xs text-muted-foreground">
-            A branch of PCCG Worldwide, headquartered in Akure, Nigeria.{" "}
+            Founded {siteConfig.founded}. A member church of the{" "}
             <a
-              href="https://prayercentrechurchofgod.org"
+              href="https://www.nigerianbaptist.org"
               target="_blank"
               rel="noopener noreferrer"
               className="underline underline-offset-2 hover:text-primary"
             >
-              Visit PCCG HQ
+              {siteConfig.affiliation}
             </a>
+            .
           </p>
           <SocialLinks contact={contact} className="pt-2" />
         </div>
@@ -57,16 +58,14 @@ export default async function Footer() {
             Leadership
           </p>
           <p>
-            <span className="text-muted-foreground">General Overseer</span>
+            <span className="text-muted-foreground">Senior Pastor</span>
             <br />
-            {leaders.generalOverseer.title} {leaders.generalOverseer.name}
+            {leaders.seniorPastor.title} {leaders.seniorPastor.name}
           </p>
           <p>
-            <span className="text-muted-foreground">
-              Regional Overseer, Indianapolis
-            </span>
+            <span className="text-muted-foreground">Pastor</span>
             <br />
-            {leaders.headPastor.title} {leaders.headPastor.name}
+            {leaders.pastorWife.title} {leaders.pastorWife.name}
           </p>
         </div>
 
@@ -156,7 +155,7 @@ export default async function Footer() {
       </div>
 
       <div className="border-t border-border/50 py-6 text-center text-xs text-muted-foreground">
-        © {new Date().getFullYear()} {siteConfig.name}, {siteConfig.location}.
+        © {new Date().getFullYear()} {siteConfig.name}, {siteConfig.region}.
         All rights reserved.
       </div>
     </footer>

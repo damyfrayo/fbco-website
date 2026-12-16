@@ -1,8 +1,12 @@
 /**
- * SAMPLE CONTENT for the public site (copy, service times, ministries, photo paths).
- * Replace with real content. Things the admin edits live in the database instead:
- * events (Admin > Events), contact details and giving (Admin > Settings), counseling (Admin > Counseling).
- * Images live in /public/images/sample: replace them with real photos using the same file names.
+ * Public-site content for First Baptist Church, Ojodu (copy, service times, ministries, photo paths).
+ * Things the admin edits live in the database instead:
+ * events (Admin > Events), contact details and giving (Admin > Settings), counseling (Admin > Counseling),
+ * and every photo (Admin > Site photos).
+ *
+ * PHOTOS: until the church's own photos are added, sections use neutral stock photos from
+ * /public/images/sample and simple placeholders from /public/images/placeholder.
+ * Real church photos go in /public/images/church.
  */
 
 export type Gathering = {
@@ -14,81 +18,56 @@ export type Gathering = {
   image: string;
 };
 
+/** Neutral stock photos (placeholders until the church's own photos are added). */
 const IMG = (n: string) => `/images/sample/${n}.jpg`;
+/** The church's own photos (compressed WebP in /public/images/church). */
+export const CH = (n: string) => `/images/church/${n}.webp`;
+/** Simple placeholders for leader portraits and cut-outs. */
+const PH = (n: string) => `/images/placeholder/${n}`;
 
-/** Hero: an open statement (Isaiah 56:7), the highlighted phrase in gold. */
+/** Hero headline, from the church's statement: extending the love of Christ to all nations. */
 export const HERO_HEADLINE = {
-  line1: "A house of prayer",
-  lead: "for",
+  line1: "Extending the love",
+  lead: "of Christ to",
   highlight: "all nations",
 };
-/** Real photos from PCCG Indianapolis (compressed WebP in /public/images/church). */
-export const CH = (n: string) => `/images/church/${n}.webp`;
 
 export const HERO_TAGLINE =
-  "Spirit-filled worship and prayer, the living Word, salvation in Jesus Christ and revival for every heart. Come as you are; there is a seat for you here in Indianapolis.";
+  "Preaching the Gospel of Jesus Christ and making disciples in Ojodu and beyond. Come as you are; there is a seat for you here.";
 
 export const HERO_IMAGES = {
-  colA: [
-    CH("worship-wide"),
-    CH("women-worship"),
-    CH("pastor-preaching"),
-    CH("prayer-night"),
-    CH("celebration"),
-    CH("welcome"),
-  ],
-  colB: [
-    CH("prayer"),
-    CH("general-overseer-ministering"),
-    CH("womens-fellowship"),
-    CH("sunday-service"),
-    CH("offering"),
-    CH("family-celebration"),
-  ],
+  colA: [IMG("choir"), IMG("prayer"), IMG("worship"), IMG("bible-study"), IMG("fellowship"), IMG("children")],
+  colB: [IMG("sunday-service"), IMG("family-2"), IMG("hospitality"), IMG("outreach"), IMG("youth"), IMG("media")],
 };
 
 export const QUICK_LINKS = [
-  {
-    eyebrow: "Who we are",
-    title: "About us",
-    href: "/about",
-    image: CH("sunday-service"),
-  },
-  {
-    eyebrow: "Become part of the family",
-    title: "Connect with us",
-    href: "/join",
-    image: CH("celebration"),
-  },
-  {
-    eyebrow: "What's coming up",
-    title: "Events",
-    href: "/events",
-    image: CH("women-worship"),
-  },
+  { eyebrow: "Who we are", title: "About us", href: "/about", image: IMG("sunday-service") },
+  { eyebrow: "Become part of the family", title: "Connect with us", href: "/join", image: IMG("worship") },
+  { eyebrow: "What's coming up", title: "Events", href: "/events", image: IMG("choir") },
 ];
 
 export const MANIFESTO = [
-  "Salvation",
-  "Prayer",
+  "The Gospel",
+  "Discipleship",
   "Worship",
   "The Word",
+  "Prayer",
   "Fellowship",
-  "Charity",
-  "Revival",
+  "Missions",
 ];
 
 export const WELCOME = {
   description:
-    "Prayer Centre Church of God is a growing family of believers with a heart for lost souls and a hunger for revival. Whether you are visiting for the first time, searching for God or looking for a church to call home, there is a seat for you here.",
+    "First Baptist Church, Ojodu has been a home for families by Berger since 1980. We are known as The Loving People, and whether you are visiting for the first time, searching for God or looking for a church to call home, there is a seat for you here.",
 };
 
+/** Placeholder letter: the Senior Pastor should review and approve this wording. */
 export const PASTOR_LETTER = {
   heading: "Welcome home.",
   paragraphs: [
     "Dear friend,",
-    "Thank you for stopping by. Whatever brought you here today, whether curiosity, a season of searching or a longing to pray with others, we believe it is no accident.",
-    "At Prayer Centre Church of God, prayer is the heartbeat of everything we do. We gather to worship, to study the Word and to carry one another's burdens as a family, believing God for lost souls to be saved and for revival in our city.",
+    "Thank you for stopping by. Whatever brought you here today, whether curiosity, a season of searching or a longing for a church family, we believe it is no accident.",
+    "At First Baptist Church, Ojodu, our desire is simple: to extend the love of Christ to all nations by preaching the Gospel and through discipleship. We gather to worship, to study the Word, to pray and to carry one another's burdens as a family.",
     "Come as you are. We would love to meet you, pray with you and walk with you as we follow Jesus Christ together.",
   ],
   signOff: "With love,",
@@ -96,124 +75,114 @@ export const PASTOR_LETTER = {
 
 export const GATHERINGS: Gathering[] = [
   {
-    id: "01",
+    id: "sunday-school",
     day: "Sunday",
-    time: "10:00 AM",
-    title: "Worship Service",
+    time: "8:00 AM",
+    title: "Sunday School",
+    description: "Classes for every age, opening the Bible together before service.",
+    image: IMG("bible-study"),
+  },
+  {
+    id: "discipleship",
+    day: "Sunday",
+    time: "8:45 AM",
+    title: "Disciple Lifestyle",
+    description: "Growing as followers of Jesus in everyday life.",
+    image: IMG("fellowship"),
+  },
+  {
+    id: "sunday-service",
+    day: "Sunday",
+    time: "9:45 AM",
+    title: "Sunday Service",
     description: "Praise, worship and the Word: our main family gathering.",
-    image: CH("worship-wide"),
+    image: IMG("choir"),
   },
   {
-    id: "02",
-    day: "Tuesday",
-    time: "7:00 PM",
+    id: "bible-study",
+    day: "Monday",
+    time: "6:30 PM",
     title: "Bible Study",
-    description: "Going deeper into Scripture together, verse by verse.",
-    image: CH("pastor-preaching"),
+    description: "Going deeper into Scripture together, book by book.",
+    image: IMG("sunday-service"),
   },
   {
-    id: "03",
-    day: "Friday",
-    time: "7:00 PM",
-    title: "Prayer Night",
-    description: "An evening of intercession, healing and breakthrough prayer.",
-    image: CH("prayer-night"),
-  },
-  {
-    id: "04",
-    day: "First Saturday",
-    time: "9:00 AM",
-    title: "Youth & Family",
-    description: "Fellowship, mentoring and activities for every generation.",
-    image: CH("family-celebration"),
+    id: "prayer",
+    day: "Wednesday",
+    time: "6:30 PM",
+    title: "Midweek Prayer Meeting",
+    description: "An evening of prayer for the church, our families and the nation.",
+    image: IMG("prayer"),
   },
 ];
 
+/** Look up a service by id (used by emails and the call to action). */
+export const gathering = (id: string) => GATHERINGS.find((g) => g.id === id) ?? GATHERINGS[0];
+
 export const GALLERY = {
-  heading: "Life at PCCG",
-  copy: "Moments of worship, prayer and fellowship from our church family in Indianapolis.",
+  heading: "Life at FBC Ojodu",
+  copy: "Moments of worship, prayer and fellowship from our church family in Ojodu.",
   images: [
-    CH("celebration"),
-    CH("go-and-pastor-victor"),
-    CH("prayer"),
-    CH("thanksgiving-dinner"),
-    CH("child-dedication"),
-    CH("womens-fellowship"),
-    CH("general-overseer-ministering"),
-    CH("mens-fellowship"),
+    IMG("choir"),
+    IMG("worship"),
+    IMG("prayer"),
+    IMG("hospitality"),
+    IMG("children"),
+    IMG("fellowship"),
+    IMG("sunday-service"),
+    IMG("outreach"),
   ],
 };
 
 export const ABOUT = {
+  /** From fbcojodu.org. */
+  vision: "To be a replica of Jesus Christ in this contemporary world and the image of the early church.",
+  mission: "To fulfil the commission of Jesus Christ by bringing unchurched families to become members of God's family.",
   story: [
-    "Prayer Centre Church of God Worldwide is a ministry built on prayer, the uncompromised Word of God and the love of Jesus Christ shown in charity. Under the leadership of our General Overseer, the church has grown into a family of congregations.",
-    "The Indianapolis branch carries that same fire to the heart of Indiana: a place where the lost find salvation in Jesus Christ, believers are revived, and people encounter God in prayer, grow in faith, find true community and reach out in charity to families and neighbours in need.",
+    "First Baptist Church, Ojodu was founded on 27 April 1980. Its first members had worshipped at First Baptist Church, Ikeja, and came together to plant a Baptist witness in Ojodu. Over the years the church has grown into a family known simply as The Loving People.",
+    "Today we meet at 3/5 Church Street, Ojodu Abiodun, by Berger bus stop. As part of the Nigerian Baptist Convention, we exist to extend the love of Christ to all nations by preaching the Gospel and through discipleship: welcoming families, teaching the Word and sending believers out to serve.",
   ],
   beliefs: [
     {
+      title: "The Bible",
+      text: "The Scriptures are the inspired Word of God and our final authority for faith and life.",
+    },
+    {
       title: "Salvation",
-      text: "Jesus Christ came to seek and save the lost. We share the Gospel so every soul can find new life in Him.",
+      text: "Salvation is by grace through faith in Jesus Christ alone, who died for our sins and rose again.",
+    },
+    {
+      title: "Baptism",
+      text: "We practise believer's baptism by immersion, a public testimony of new life in Christ.",
+    },
+    {
+      title: "Discipleship",
+      text: "Every believer is called to grow in Christ and help others follow Him.",
     },
     {
       title: "Prayer",
-      text: "We believe prayer changes things, and we make it the foundation of all we do.",
+      text: "We depend on God in prayer, as individuals and as a church family.",
     },
     {
-      title: "The Word",
-      text: "Scripture is our authority for faith and life.",
-    },
-    {
-      title: "The Spirit",
-      text: "We welcome the presence and power of the Holy Spirit.",
-    },
-    {
-      title: "Charity",
-      text: "We show the love of Christ in practical ways, caring for the needy, the widow and our neighbours, and making church a family where everyone belongs.",
-    },
-    {
-      title: "Revival",
-      text: "We pray and labour for a fresh move of God in our lives, our city and the nations.",
+      title: "Missions",
+      text: "We are sent to share the Gospel and the love of Christ with our neighbours and the nations.",
     },
   ],
 };
 
-/** Leader profiles (source: pccgmd.com/about and prayercentrechurchofgod.org). */
+/** Leader profiles. Short on purpose until the church provides biographies. */
 export const LEADER_BIOS = {
-  generalOverseer: {
-    role: "General Overseer",
-    note: "Founder, Prayer Centre Church of God Worldwide",
-    roles: ["Founder of PCCG, headquartered in Akure, Nigeria"],
-    bio: [
-      "Prophet Samson Oluwamodede was born into a Muslim family in Iwo, Osun State, Nigeria. He worked as a butcher, a newspaper vendor and a civil servant before giving his life to Christ in 1987.",
-      'During a three-day marathon fast he received a vision in which a heavenly voice declared: "What I gave to Peter and John is what I have given to you." That encounter launched a ministry of prayer, deliverance and prophetic instruction that has grown into PCCG Worldwide, with branches across Nigeria, the United Kingdom and the United States.',
-      "He regularly ministers in North America through his Prophetic Tours, gathering people for intensive prayer, deliverance and pastoral counseling.",
-    ],
-  },
-  goWife: {
-    role: "Wife of the General Overseer",
-    note: "Prayer Centre Church of God Worldwide",
+  seniorPastor: {
+    role: "Senior Pastor",
+    note: "First Baptist Church, Ojodu",
     roles: [] as string[],
-    bio: [
-      "Lady Evangelist Olajumoke Oluwamodede serves alongside her husband, Prophet Samson Oluwamodede, in the work of Prayer Centre Church of God Worldwide.",
-    ],
+    bio: [] as string[],
   },
-  headPastor: {
-    role: "Lead Pastor",
-    note: "Executive Director, International Operations & Administration",
-    roles: [
-      "Executive Director, International Operations & Administration",
-      "Oversees PCCG's US branches: Indianapolis, Baltimore & Houston",
-      "Worldwide Youth President",
-      "Registrar, PCCG Bible College",
-      "Director, Discipleship Ministry",
-      "Chairman, Sunday School Editorial Board",
-    ],
-    bio: [
-      "As Executive Director of International Operations and Administration, Pastor Victor Ayobami Oluwamodede is based in the United States, where he oversees and coordinates the affairs of PCCG's three US branches in Indianapolis, Baltimore and Houston. He works directly under the supervision of the General Overseer at the international headquarters in Nigeria, ensuring that the vision, policies and administrative direction of the church are implemented across its US branches.",
-      "He is passionate about preaching the Gospel of Jesus Christ, making disciples, developing leaders and raising believers who are firmly grounded in God's Word.",
-      "He holds a B.Sc. in Economics from Bowen University and a Master's degree from the University of Dundee, Scotland. He is devoted to teaching the Word, mentoring young leaders and helping people grow in their faith and fulfill God's purpose for their lives.",
-      "He is happily married to Elizabeth Oluwamodede, and they are blessed with a daughter.",
-    ],
+  pastorWife: {
+    role: "Pastor",
+    note: "Wife of the Senior Pastor",
+    roles: [] as string[],
+    bio: [] as string[],
   },
 };
 
@@ -221,66 +190,51 @@ export const MINISTRIES = [
   {
     title: "Youth",
     text: "Faith, friendship and purpose for teens and young adults.",
-    image: CH("prayer-night"),
+    image: IMG("youth"),
   },
   {
     title: "Children",
     text: "A safe, joyful place for kids to know and love Jesus Christ.",
-    image: CH("child-dedication"),
+    image: IMG("children"),
   },
   {
-    title: "Choir & Worship",
+    title: "Choir & Music",
     text: "Leading the church into God's presence through song.",
-    image: CH("women-worship"),
+    image: IMG("choir"),
   },
   {
-    title: "Prayer Team",
-    text: "Standing in the gap for the church, the city and the nations.",
-    image: CH("prayer"),
+    title: "Men & Women",
+    text: "Fellowship, prayer and service in the Baptist Men's and Women's groups.",
+    image: IMG("fellowship"),
   },
   {
     title: "Hospitality",
     text: "Welcoming every guest like family from the moment they arrive.",
-    image: CH("thanksgiving-dinner"),
+    image: IMG("hospitality"),
   },
   {
-    title: "Evangelism & Outreach",
-    text: "Taking the Gospel of Jesus Christ to the streets of Indianapolis so lost souls can be saved and restored.",
-    image: CH("welcome"),
+    title: "Evangelism & Missions",
+    text: "Taking the Gospel of Jesus Christ to Ojodu, Lagos and the nations.",
+    image: IMG("outreach"),
   },
 ];
 
 export const CHURCH_FAMILY = {
-  text: "From first-time guests to long-time members, PCCG Indianapolis is a family that prays together, reaches the lost together and does life together.",
-  images: [
-    CH("celebration"),
-    CH("family-celebration"),
-    CH("womens-fellowship"),
-    CH("mens-fellowship"),
-  ],
+  text: "From first-time guests to long-time members, FBC Ojodu is a family that worships together, grows together and serves together.",
+  images: [IMG("family-2"), IMG("fellowship"), IMG("hospitality"), IMG("youth")],
 };
 
+/** Senior Pastor photos. Cut-outs are people on a transparent background. */
 export const PASTOR_IMAGES = {
-  portrait: "/images/pastor/pastor-victor-arms.jpg",
-  chin: "/images/pastor/pastor-victor-chin.jpg",
-  smile: "/images/pastor/pastor-victor-smile.jpg",
-  grey: "/images/pastor/pastor-victor-grey.jpg",
-  fullCutout: "/images/pastor/pastor-victor-full-cutout.webp",
-  smileCutout: "/images/pastor/pastor-victor-smile-cutout.webp",
-  headshot: "/images/pastor/pastor-victor-headshot.jpg",
-  welcome: "/images/pastor/pastor-victor-welcome.jpg",
-  welcomeCutout: "/images/pastor/pastor-victor-welcome-cutout.webp",
+  portrait: PH("senior-pastor.jpg"),
+  fullCutout: PH("cutout.png"),
+  welcomeCutout: PH("cutout.png"),
 };
 
-/** Cut-out of the General Overseer preaching, blended into the home hero. */
-export const GENERAL_OVERSEER_CUTOUT = CH("general-overseer-portrait-cutout");
-
-export const US_FLAG = IMG("us-flag");
+/** Faint portrait blended into the home hero (a cut-out). */
+export const HERO_CUTOUT = PH("cutout.png");
 
 export const LEADER_IMAGES = {
-  generalOverseer: IMG("leader-general-overseer"),
-  /** About page: studio portrait in white jacket and clergy shirt */
-  generalOverseerAlt: CH("general-overseer-stairs"),
-  goWife: CH("lady-evangelist"),
-  headPastor: "/images/pastor/pastor-victor-headshot.jpg",
+  seniorPastor: PH("senior-pastor.jpg"),
+  pastorWife: PH("pastor-wife.jpg"),
 };

@@ -22,7 +22,7 @@ export default async function NewInvitationPage() {
     <>
       <PageTitle
         title="New invitation"
-        description="Compose an email for PCCG members."
+        description="Compose an email for FBC Ojodu members."
         actions={<Link href="/admin/invitations" className={buttonClass("secondary")}><ArrowLeft className="h-4 w-4" /> Back to messages</Link>}
       />
       <InvitationForm

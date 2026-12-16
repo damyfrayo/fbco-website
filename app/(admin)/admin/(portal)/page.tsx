@@ -35,7 +35,7 @@ export default async function DashboardPage() {
 
   return (
     <>
-      <PageTitle title={`Welcome, ${admin.name.split(" ")[0]}`} description="Here is what's happening at PCCG Indianapolis." />
+      <PageTitle title={`Welcome, ${admin.name.split(" ")[0]}`} description="Here is what's happening at FBC Ojodu." />
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {stats.map((s) => (

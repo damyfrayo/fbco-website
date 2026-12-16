@@ -22,7 +22,7 @@ export function normalizeSiteUrl(raw?: string): string {
 }
 
 /**
- * Absolute site origin, e.g. https://www.pccgindy.com.
+ * Absolute site origin, e.g. https://fbcojodu.org.
  * Uses NEXT_PUBLIC_SITE_URL when set; otherwise falls back to the production
  * domain Vercel provides, so links and images in emails never point at localhost.
  */
@@ -38,20 +38,19 @@ export const abs = (path: string) =>
     : `${SITE_URL}${path.startsWith("/") ? "" : "/"}${path}`;
 
 export const SITE_DESCRIPTION =
-  "Prayer Centre Church of God (PCCG) Indianapolis: a Spirit-filled church in Indianapolis, Indiana, preaching salvation and praying for revival. Join us for Sunday worship, Bible study, prayer nights, counseling and community.";
+  "First Baptist Church, Ojodu: a Baptist church by Berger bus stop in Ojodu, Lagos, extending the love of Christ to all nations by preaching the Gospel and through discipleship. Join us for Sunday School, Sunday Service, Bible Study, prayer meetings and community.";
 
 export const SITE_KEYWORDS = [
-  "Prayer Centre Church of God",
-  "PCCG Indianapolis",
-  "church in Indianapolis",
-  "Indianapolis church",
-  "Pentecostal church Indianapolis",
-  "Nigerian church Indianapolis",
-  "African church Indianapolis",
-  "Bible study Indianapolis",
-  "prayer meeting Indianapolis",
-  "Pastor Victor Oluwamodede",
-  "Prophet Samson Oluwamodede",
+  "First Baptist Church Ojodu",
+  "FBC Ojodu",
+  "Baptist church Ojodu",
+  "church in Ojodu",
+  "church near Berger Lagos",
+  "Baptist church Lagos",
+  "Nigerian Baptist Convention",
+  "Bible study Ojodu",
+  "Sunday service Ojodu",
+  "Rev'd Dr. Godwin Samson Ayandare",
 ];
 
 /** schema.org Church, rendered on the home page so search engines show a rich result. */
@@ -61,7 +60,7 @@ export function churchJsonLd(contact: Settings["contact"]) {
     "@type": "Church",
     "@id": `${SITE_URL}/#church`,
     name: siteConfig.name,
-    alternateName: ["PCCG Indianapolis", "PCCG"],
+    alternateName: ["FBC Ojodu", "First Baptist Church Ojodu", "The Loving People"],
     url: SITE_URL,
     logo: abs("/logo.png"),
     image: abs("/opengraph-image.jpg"),
@@ -70,19 +69,16 @@ export function churchJsonLd(contact: Settings["contact"]) {
       contact.facebookUrl,
       contact.instagramUrl,
       contact.youtubeUrl,
-      "https://prayercentrechurchofgod.org",
+      "https://fbcojodu.org",
     ].filter(Boolean),
     address: {
       "@type": "PostalAddress",
       ...(contact.address
         ? { streetAddress: contact.address.split("\n")[0] }
         : {}),
-      ...(/\b46\d{3}\b/.test(contact.address)
-        ? { postalCode: contact.address.match(/\b46\d{3}\b/)![0] }
-        : {}),
-      addressLocality: "Indianapolis",
-      addressRegion: "IN",
-      addressCountry: "US",
+      addressLocality: "Ojodu",
+      addressRegion: "Lagos",
+      addressCountry: "NG",
     },
     ...(contact.phone ? { telephone: contact.phone } : {}),
     ...(contact.email ? { email: contact.email } : {}),
@@ -90,18 +86,20 @@ export function churchJsonLd(contact: Settings["contact"]) {
     employee: [
       {
         "@type": "Person",
-        name: `${siteConfig.leaders.headPastor.title} ${siteConfig.leaders.headPastor.name}`,
-        jobTitle:
-          "Lead Pastor; Executive Director, International Operations and Administration",
+        name: `${siteConfig.leaders.seniorPastor.title} ${siteConfig.leaders.seniorPastor.name}`,
+        jobTitle: "Senior Pastor",
+      },
+      {
+        "@type": "Person",
+        name: `${siteConfig.leaders.pastorWife.title} ${siteConfig.leaders.pastorWife.name}`,
+        jobTitle: "Pastor",
       },
     ],
+    foundingDate: "1980-04-27",
     parentOrganization: {
       "@type": "Organization",
-      name: `${siteConfig.name} ${siteConfig.tagline}`,
-      founder: {
-        "@type": "Person",
-        name: `${siteConfig.leaders.generalOverseer.title} ${siteConfig.leaders.generalOverseer.name}`,
-      },
+      name: siteConfig.affiliation,
+      url: "https://www.nigerianbaptist.org",
     },
   };
 }
@@ -116,16 +114,16 @@ export function eventJsonLd(e: PublicEvent) {
     eventStatus: "https://schema.org/EventScheduled",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     image: [abs(e.image)],
-    description: e.summary || `${e.title} at ${siteConfig.name}, Indianapolis.`,
+    description: e.summary || `${e.title} at ${siteConfig.name}, Lagos.`,
     url: abs(`/events/${e.slug}`),
     location: {
       "@type": "Place",
       name: e.location,
       address: {
         "@type": "PostalAddress",
-        addressLocality: "Indianapolis",
-        addressRegion: "IN",
-        addressCountry: "US",
+        addressLocality: "Ojodu",
+        addressRegion: "Lagos",
+        addressCountry: "NG",
       },
     },
     organizer: {

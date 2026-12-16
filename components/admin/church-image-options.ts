@@ -1,15 +1,14 @@
+/** Ready-made photos the admin can pick for events. Add the church's own photos here as they arrive. */
 export const CHURCH_IMAGE_OPTIONS = [
-  { label: "Worship service", file: "worship-wide" },
+  { label: "Choir", file: "choir" },
   { label: "Prayer", file: "prayer" },
-  { label: "Prayer night", file: "prayer-night" },
-  { label: "Women worshipping", file: "women-worship" },
-  { label: "Celebration", file: "celebration" },
-  { label: "Family celebration", file: "family-celebration" },
-  { label: "Women's fellowship", file: "womens-fellowship" },
-  { label: "Men's fellowship", file: "mens-fellowship" },
+  { label: "Bible study", file: "bible-study" },
   { label: "Sunday service", file: "sunday-service" },
-  { label: "Child dedication", file: "child-dedication" },
-  { label: "General Overseer ministering", file: "general-overseer-ministering" },
-  { label: "Welcome", file: "welcome" },
-  { label: "Offering", file: "offering" },
-].map((image) => ({ ...image, url: `/images/church/${image.file}.webp` }));
+  { label: "Fellowship", file: "fellowship" },
+  { label: "Children", file: "children" },
+  { label: "Hospitality", file: "hospitality" },
+  { label: "Outreach", file: "outreach" },
+  { label: "Worship", file: "worship" },
+  { label: "Youth", file: "youth" },
+  { label: "Media", file: "media" },
+].map((image) => ({ ...image, url: `/images/sample/${image.file}.jpg` }));

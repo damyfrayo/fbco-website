@@ -1,4 +1,4 @@
-# Prayer Centre Church of God (PCCG), Indianapolis
+# First Baptist Church, Ojodu (FBC Ojodu)
 
 Church website, member registration and admin portal. See **AGENTS.md** for architecture and conventions.
 

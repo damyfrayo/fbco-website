@@ -12,7 +12,7 @@ const instrument = Instrument_Serif({ subsets: ["latin"], weight: "400", style: 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${siteConfig.name} | Church in Indianapolis, Indiana`,
+    default: `${siteConfig.name} | Baptist Church in Ojodu, Lagos`,
     template: `%s | ${siteConfig.shortName}`,
   },
   description: SITE_DESCRIPTION,
@@ -26,15 +26,15 @@ export const metadata: Metadata = {
   formatDetection: { telephone: true, email: true, address: true },
   openGraph: {
     type: "website",
-    locale: "en_US",
+    locale: "en_NG",
     url: "/",
-    siteName: `${siteConfig.name} Indianapolis`,
-    title: `${siteConfig.name} | Indianapolis`,
+    siteName: siteConfig.name,
+    title: `${siteConfig.name} | Ojodu, Lagos`,
     description: SITE_DESCRIPTION,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} | Indianapolis`,
+    title: `${siteConfig.name} | Ojodu, Lagos`,
     description: SITE_DESCRIPTION,
   },
   robots: {

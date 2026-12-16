@@ -1,14 +1,17 @@
-# AGENTS.md - Prayer Centre Church of God (PCCG), Indianapolis (website)
+# AGENTS.md - First Baptist Church, Ojodu (website)
 
 Context for any AI coding agent (Claude, Antigravity/Gemini, etc.) working in this repo.
 
 ## What this is
 
-Public website + member registration + admin portal for the **Prayer Centre Church of God, Indianapolis (US branch)**.
+Public website + member registration + admin portal for **First Baptist Church, Ojodu** ("The Loving People"),
+3/5 Church Street, Ojodu Abiodun, by Berger bus stop, Lagos, Nigeria. Founded 27 April 1980. Nigerian Baptist Convention.
 
-- General Overseer: **Prophet Samson Oluwamodede**
-- Indianapolis Lead Pastor: **Pastor Victor Oluwamodede**
-- Design inspiration: joincci.org, thelightnationchurch.com
+- Senior Pastor: **Rev'd Dr. Godwin Samson Ayandare**
+- Pastor (Mrs) **Ruth Ayandare** (wife of the Senior Pastor)
+- Statement: "Extending the love of Christ to all nations by preaching the Gospel and through discipleship"
+- All church times are Lagos time (`Africa/Lagos`, WAT, UTC+1)
+- Adapted from a site originally built for another church; design inspiration: joincci.org, thelightnationchurch.com
 
 ## Stack
 
@@ -37,11 +40,13 @@ db/migrations/          SQL migrations (drizzle-kit generate); PGlite applies th
 db/seed-data.ts         sample events (auto-seeded into a fresh local DB; `npm run db:seed` for Neon)
 lib/auth.ts             scrypt passwords + HMAC-signed session cookie; requireAdmin() in every admin page AND server action
 lib/settings.ts         admin-editable JSON settings: contact, giving, counseling (getSetting / saveSetting)
-lib/events.ts           public event queries; lib/time.ts: Indianapolis timezone helpers
+lib/events.ts           public event queries; lib/time.ts: Lagos timezone helpers
 lib/site.ts             static identity + NAV_LINKS
 lib/validators.ts       Zod schemas shared by forms and server actions
-lib/content.ts          SAMPLE public-site content (events, service times, copy) - to be replaced by DB/site_settings
-public/images/sample/   generated placeholder photos - replace with real ones (same file names)
+lib/content.ts          public-site copy, service times, ministries, photo defaults
+public/images/sample/   neutral stock photos (placeholders until real church photos arrive)
+public/images/placeholder/  leader portrait placeholders + empty cut-out
+public/images/church/   real church photos go here (WebP)
 components/illustrations.tsx  original single-line SVG illustrations
 _reference/             ORIGINAL source of the animation repos - read-only reference, excluded from tsc/eslint
 ```
@@ -55,12 +60,13 @@ _reference/             ORIGINAL source of the animation repos - read-only refer
 5. DB access only in server code (`db/` is `server-only`). Validate all input with Zod on the server, even if the client validated too.
 6. Never commit `.env.local`. Add new env vars to `.env.example`.
 7. Admin-editable content (address, service times, socials, hero text) goes in `site_settings`, not hard-coded.
-8. The church's abbreviation is **PCCG**, never "PCC". **Never use em dashes** in copy, code comments or docs (owner's rule).
+8. The church's short name is **FBC Ojodu**. **Never use em dashes** in copy, code comments or docs (owner's rule).
 9. Visual style (owner's direction): white/light by default, navy "islands" via the `dark` class (pastor letter, CTA, footer, photo overlays).
    Headings use **Anton** (`font-display` / `.title`), UPPERCASE (applied in globals.css), with ONE key phrase coloured `text-highlight` (logo blue on white, gold on navy) - the joincci.org / thelightnationchurch.com pattern.
    Photo-led layout like those sites: full-bleed photo hero with a flat navy overlay, labelled photo cards, service times as photo cards, a solid brand-blue CTA band.
    Section backgrounds are solid tints (`bg-tint-blue`, `bg-tint-cream`). **No decorative gradients, glows or blurred blobs** - they read as "vibe-coded".
    Use plenty of photos (rounded-3xl) and the line illustrations in `components/illustrations.tsx` (bell, Bible, dove).
+    The logo in /public/logo.png is a TEMPORARY text logo until the church supplies its real one.
 10. Next.js 16 notes: `params`/`searchParams` are async; `middleware.ts` was renamed `proxy.ts` - check the Next docs before relying on either.
 
 ## Commands
@@ -87,14 +93,16 @@ _reference/             ORIGINAL source of the animation repos - read-only refer
 - [x] Member registration form + server action (+ duplicate-email handling)
 - [x] Admin: members list/search/export, events CMS, counseling, settings
 - [x] Port Driftime paper-reveal (pastor's letter) and ORBITS-CARDS (gallery)
-- [x] Leaders' photos (General Overseer, Pastor Victor), Pexels stock for the rest
+- [ ] Leaders' photos (Senior Pastor and wife): placeholders for now
 - [x] Spam protection (lib/spam.ts): honeypot, signed time trap, link check, DB rate limits,
       optional Google reCAPTCHA or Cloudflare Turnstile; admin sign-in rate limited
 - [x] SEO (lib/seo.ts): metadata + canonicals per page, OG/Twitter image, robots.txt,
       sitemap.xml (pages + events), manifest, Church + Event JSON-LD, security headers
 - [ ] Admin: Invitations page = emails to MEMBERS about programs (Resend, same keys as team invites)
 - [ ] Event image uploads (currently a path or URL)
-- [ ] Real church photos to replace Pexels stock; real address, phone, email, giving link
+- [ ] Real church logo and photos to replace the temporary logo and stock photos
+- [ ] Giving details (bank account / online link) in Admin > Settings
+- [x] Rebranded from PCCG Indianapolis to FBC Ojodu (identity, copy, service times, contact, timezone, SEO)
 - [ ] Domain + deploy (Vercel + Neon), NEXT_PUBLIC_SITE_URL, Google Search Console
 
 <!-- BEGIN:nextjs-agent-rules -->

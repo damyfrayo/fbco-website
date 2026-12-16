@@ -7,17 +7,17 @@ import { siteConfig } from "@/lib/site";
 /** Compact: heading beside the folded letter, one screen tall on desktop. */
 export default async function PastorLetter() {
   const img = await siteImages();
-  const { headPastor } = siteConfig.leaders;
+  const { seniorPastor } = siteConfig.leaders;
   return (
     <div className="dark bg-background text-foreground">
       <PaperReveal
         aside={
           <div className="flex items-end gap-5 sm:gap-8">
-            {/* Full-length cut-out of Pastor Victor standing beside the heading */}
+            {/* Full-length cut-out of the Senior Pastor standing beside the heading */}
             <div className="relative aspect-[422/1285] w-[30%] max-w-[190px] shrink-0">
               <Image
                 src={img("home.pastorLetter")}
-                alt={`${headPastor.title} ${headPastor.name}`}
+                alt={`${seniorPastor.title} ${seniorPastor.name}`}
                 fill
                 sizes="(max-width: 640px) 30vw, 190px"
                 className="object-contain object-bottom"
@@ -28,10 +28,10 @@ export default async function PastorLetter() {
                 A note from <span className="text-highlight">our pastor</span>
               </h2>
               <p className="mt-6 text-lg font-semibold sm:text-xl">
-                {headPastor.title} {headPastor.name}
+                {seniorPastor.title} {seniorPastor.name}
               </p>
               <p className="mt-1 text-xs tracking-[0.2em] text-muted-foreground uppercase">
-                Lead Pastor, Indianapolis
+                Senior Pastor
               </p>
               <p className="mt-6 hidden max-w-sm text-muted-foreground sm:block">
                 Scroll on and the letter unfolds.
@@ -62,7 +62,7 @@ export default async function PastorLetter() {
             {PASTOR_LETTER.signOff}
           </p>
           <p className="text-[clamp(1.5rem,2vw,2.1rem)] text-[#11103a] italic">
-            {headPastor.title} {headPastor.name}
+            {seniorPastor.title} {seniorPastor.name}
           </p>
         </div>
       </PaperReveal>

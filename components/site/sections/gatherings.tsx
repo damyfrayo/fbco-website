@@ -21,16 +21,16 @@ export default async function Gatherings() {
         </div>
 
         {/* Phones: a swipeable row (the next card peeks in). Larger screens: a grid. */}
-        <div className="-mx-container flex gap-4 overflow-x-auto overscroll-x-contain touch-pan-x touch-pan-y [scrollbar-width:none] [&::-webkit-scrollbar]:hidden px-container pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 xl:grid-cols-4">
+        <div className="-mx-container flex gap-4 overflow-x-auto overscroll-x-contain touch-pan-x touch-pan-y [scrollbar-width:none] [&::-webkit-scrollbar]:hidden px-container pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3 xl:grid-cols-5">
           {GATHERINGS.map((g) => (
             <BlurReveal key={g.id} className="w-[74%] shrink-0 sm:w-auto">
               <article className="group relative aspect-5/6 overflow-hidden rounded-3xl text-white sm:aspect-4/5">
-                <Image src={img(`home.gatherings.${g.id}`)} alt="" fill sizes="(max-width: 640px) 80vw, (max-width: 1280px) 50vw, 25vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                <Image src={img(`home.gatherings.${g.id}`)} alt="" fill sizes="(max-width: 640px) 80vw, (max-width: 1280px) 50vw, 20vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
                 <div className="absolute inset-0 bg-[#0a0a28]/55" />
-                <div className="absolute inset-0 flex flex-col justify-between p-7">
-                  <p className="font-display text-5xl leading-none">{g.day}</p>
+                <div className="absolute inset-0 flex flex-col justify-between p-7 xl:p-6">
+                  <p className="font-display text-5xl leading-none xl:text-[2.1rem]">{g.day}</p>
                   <div>
-                    <p className="font-display text-5xl leading-none text-gold-400">{g.time}</p>
+                    <p className="font-display text-5xl leading-none text-gold-400 xl:text-[2.6rem]">{g.time}</p>
                     <p className="mt-3 text-sm font-bold tracking-[0.2em] uppercase">{g.title}</p>
                     <p className="mt-2 text-sm text-white/75">{g.description}</p>
                   </div>

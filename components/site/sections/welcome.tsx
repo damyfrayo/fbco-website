@@ -28,12 +28,11 @@ export default function Welcome({ images = {} }: { images?: Record<string, strin
           <div className="flex flex-col gap-12 xl:w-3/4">
             <BlurReveal>
               <h3 className="text-3xl leading-[1.15] font-light md:text-5xl lg:text-[3.5rem]">
-                A house of{" "}
-                <strong className="font-bold text-highlight">prayer</strong> for
-                all people. Rooted in the{" "}
-                <strong className="font-bold">Word</strong>, alive in the{" "}
-                <strong className="font-bold">Spirit</strong>, and open to every
-                family in Indianapolis.
+                A family of{" "}
+                <strong className="font-bold text-highlight">loving people</strong>.
+                Rooted in the <strong className="font-bold">Word</strong>, growing
+                as <strong className="font-bold">disciples</strong>, and open to
+                every family in Ojodu.
               </h3>
             </BlurReveal>
             <BlurReveal>

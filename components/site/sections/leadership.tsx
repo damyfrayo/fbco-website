@@ -14,21 +14,10 @@ export default async function Leadership({
   detailed?: boolean;
 }) {
   const img = await siteImages();
-  const { generalOverseer, headPastor } = siteConfig.leaders;
+  const { seniorPastor, pastorWife } = siteConfig.leaders;
   const people = [
-    {
-      ...generalOverseer,
-      ...LEADER_BIOS.generalOverseer,
-      image: detailed
-        ? img("leaders.generalOverseerAbout")
-        : img("leaders.generalOverseer"),
-    },
-    {
-      ...headPastor,
-      ...LEADER_BIOS.headPastor,
-      role: "Lead Pastor, PCCG Indianapolis",
-      image: img("leaders.headPastor"),
-    },
+    { ...seniorPastor, ...LEADER_BIOS.seniorPastor, image: img("leaders.seniorPastor") },
+    { ...pastorWife, ...LEADER_BIOS.pastorWife, image: img("leaders.pastorWife") },
   ];
   return (
     <section className="bg-background py-20 md:py-30">

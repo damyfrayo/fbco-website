@@ -1,5 +1,5 @@
 /**
- * Original single-line illustrations (bell + open Bible from the PCCG logo, and a dove).
+ * Original single-line illustrations (a bell, an open Bible and a dove).
  * Stroke uses currentColor - colour them with a text-* class, e.g. text-brand-300.
  */
 type Props = { className?: string; strokeWidth?: number };

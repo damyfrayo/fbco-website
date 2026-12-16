@@ -87,7 +87,7 @@ export function GivingForm({ initial }: { initial: Settings["giving"] }) {
         </div>
         <div className="grid gap-4 sm:grid-cols-[1fr_200px]">
           <div>
-            <Label htmlFor="onlineUrl" hint="Your online giving page (e.g. Tithe.ly, PayPal, Givelify). Must start with https://">Online giving link</Label>
+            <Label htmlFor="onlineUrl" hint="Your online giving page (e.g. Paystack or Flutterwave). Must start with https://">Online giving link</Label>
             <input id="onlineUrl" name="onlineUrl" type="url" defaultValue={initial.onlineUrl} className={inputClass} />
           </div>
           <div>
@@ -96,7 +96,7 @@ export function GivingForm({ initial }: { initial: Settings["giving"] }) {
           </div>
         </div>
         <div>
-          <Label htmlFor="otherWays" hint="One way per line, e.g. 'Zelle: give@yourchurch.org' or 'In person during any service'.">Other ways to give</Label>
+          <Label htmlFor="otherWays" hint="One way per line, e.g. 'Bank transfer: Bank name, account name, account number' or 'In person during any service'.">Other ways to give</Label>
           <textarea id="otherWays" name="otherWays" rows={4} defaultValue={initial.otherWays} className={textareaClass} />
         </div>
         <Status state={state} />
@@ -141,7 +141,7 @@ export function CounselingForm({ initial }: { initial: Settings["counseling"] })
         <div className="flex items-center justify-between">
           <div>
             <h2 className="font-semibold">Session times</h2>
-            <p className="text-sm text-muted-foreground">Indianapolis time.</p>
+            <p className="text-sm text-muted-foreground">Lagos time.</p>
           </div>
           <button type="button" onClick={() => setSlots((s) => [...s, { day: "Saturday", start: "10:00", end: "12:00" }])} className={buttonClass("secondary", "h-9")}>
             <Plus className="h-4 w-4" /> Add time

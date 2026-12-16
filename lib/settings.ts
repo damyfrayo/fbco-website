@@ -16,38 +16,37 @@ const day = z.enum([
 ]);
 
 export const contactSchema = z.object({
-  // Address as listed for PCCG Indianapolis on prayercentrechurchofgod.org/contact-us
+  // Address and phone as listed on fbcojodu.org and the church's Facebook page
   address: z
     .string()
     .trim()
     .max(300)
-    .default("3821 West 34th Street\nIndianapolis, IN 46222"),
-  // Temporary: Maryland branch phone until Indianapolis has its own (edit in Admin > Settings)
-  phone: z.string().trim().max(40).default("+1 (443) 505-1455"),
-  email: z.string().trim().max(120).default("contact@pccgindy.com"),
+    .default("3/5 Church Street, Ojodu Abiodun\nBy Berger bus stop, Lagos"),
+  phone: z.string().trim().max(40).default("+234 806 785 4036"),
+  email: z.string().trim().max(120).default("fbcojodu@gmail.com"),
   mapUrl: z
     .string()
     .trim()
     .max(500)
     .default(
-      "https://www.google.com/maps/search/?api=1&query=3821+West+34th+Street+Indianapolis+IN+46222",
+      "https://www.google.com/maps/search/?api=1&query=First+Baptist+Church+Ojodu+3%2F5+Church+Street+Ojodu+Lagos",
     ),
   // Social links (footer + contact page). Empty = hidden.
   facebookUrl: z
     .string()
     .trim()
     .max(300)
-    .default("https://www.facebook.com/prayercentreonline"),
+    .default("https://www.facebook.com/firstbaptistchurchojodu"),
   instagramUrl: z
     .string()
     .trim()
     .max(300)
-    .default("https://www.instagram.com/pccgusa/"),
+    .default("https://www.instagram.com/fbcojodu/"),
   youtubeUrl: z
     .string()
     .trim()
     .max(300)
-    .default("https://www.youtube.com/@PCCGTV"),
+    .default("https://www.youtube.com/channel/UCmPRCkZ8MwmS4kn-u_UnKKQ"),
 });
 
 export const givingSchema = z.object({

@@ -112,7 +112,7 @@ export async function saveInvitation(
   if (input.intent === "schedule") {
     scheduledAt = churchLocalToDate(input.scheduledAt);
     if (!scheduledAt || scheduledAt.getTime() < Date.now() + 60_000) {
-      return { fieldErrors: { scheduledAt: "Choose an Indianapolis time at least one minute from now." } };
+      return { fieldErrors: { scheduledAt: "Choose an Lagos time at least one minute from now." } };
     }
     if (scheduledAt.getTime() > Date.now() + 30 * 24 * 60 * 60 * 1000) {
       return { fieldErrors: { scheduledAt: "Messages can be scheduled up to 30 days in advance." } };

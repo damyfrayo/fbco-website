@@ -16,7 +16,7 @@ export default async function AcceptInvitePage({ params }: { params: Promise<{ t
     return (
       <AuthShell title="Invitation unavailable">
         <p className="text-center text-sm text-muted-foreground">
-          This link is invalid, has expired or has already been used. Ask an admin at PCCG Indianapolis to send you a new invitation.
+          This link is invalid, has expired or has already been used. Ask an admin at FBC Ojodu to send you a new invitation.
         </p>
       </AuthShell>
     );

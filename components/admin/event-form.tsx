@@ -36,7 +36,7 @@ export function EventForm({ initial }: { initial: EventFormValues }) {
         </div>
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
-            <Label htmlFor="startsAt" hint="Indianapolis time">Starts</Label>
+            <Label htmlFor="startsAt" hint="Lagos time">Starts</Label>
             <input id="startsAt" name="startsAt" type="datetime-local" defaultValue={initial.startsAt} required className={inputClass} />
             <FieldError>{e.startsAt}</FieldError>
           </div>

@@ -7,7 +7,7 @@
 import {
   GALLERY,
   GATHERINGS,
-  GENERAL_OVERSEER_CUTOUT,
+  HERO_CUTOUT,
   HERO_IMAGES,
   LEADER_IMAGES,
   MINISTRIES,
@@ -27,7 +27,7 @@ export type ImageSlot = {
   shape: ImageShape;
 };
 
-const CH = (n: string) => `/images/church/${n}.webp`;
+const IMG = (n: string) => `/images/sample/${n}.jpg`;
 
 export const SHAPE_HINT: Record<ImageShape, string> = {
   banner: "Wide photo across the top of the page. Faces near the middle work best.",
@@ -47,7 +47,7 @@ export const IMAGE_SLOTS: ImageSlot[] = [
     key: `home.hero.right.${i + 1}`, page: "Home", section: "Opening banner: scrolling photos (right column)",
     label: `Photo ${i + 1}`, default: src, shape: "portrait" as const,
   })),
-  { key: "home.hero.cutout", page: "Home", section: "Opening banner: faded portrait on the left", label: "General Overseer", default: GENERAL_OVERSEER_CUTOUT, shape: "cutout" },
+  { key: "home.hero.cutout", page: "Home", section: "Opening banner: faded portrait on the left", label: "Senior Pastor (cut-out)", default: HERO_CUTOUT, shape: "cutout" },
   ...QUICK_LINKS.map((q) => ({
     key: `home.welcome.${q.href.slice(1)}`, page: "Home", section: "You belong here (cards)",
     label: q.title, default: q.image, shape: "portrait" as const,
@@ -60,31 +60,30 @@ export const IMAGE_SLOTS: ImageSlot[] = [
     key: `home.ministries.${i + 1}`, page: "Home", section: "Ministries",
     label: m.title, default: m.image, shape: "landscape" as const,
   })),
-  { key: "home.pastorLetter", page: "Home", section: "Note from our pastor", label: "Pastor Victor (cut-out)", default: PASTOR_IMAGES.fullCutout, shape: "cutout" },
-  { key: "leaders.generalOverseer", page: "Home", section: "Our leadership", label: "Prophet Samson Oluwamodede", default: LEADER_IMAGES.generalOverseer, shape: "portrait" },
-  { key: "leaders.headPastor", page: "Home", section: "Our leadership", label: "Pastor Victor Oluwamodede", default: LEADER_IMAGES.headPastor, shape: "portrait" },
+  { key: "home.pastorLetter", page: "Home", section: "Note from our pastor", label: "Senior Pastor (cut-out)", default: PASTOR_IMAGES.fullCutout, shape: "cutout" },
+  { key: "leaders.seniorPastor", page: "Home", section: "Our leadership", label: "Rev'd Dr. Godwin Samson Ayandare", default: LEADER_IMAGES.seniorPastor, shape: "portrait" },
+  { key: "leaders.pastorWife", page: "Home", section: "Our leadership", label: "Pastor (Mrs) Ruth Ayandare", default: LEADER_IMAGES.pastorWife, shape: "portrait" },
   ...GALLERY.images.map((src, i) => ({
-    key: `home.gallery.${i + 1}`, page: "Home", section: "Life at PCCG (gallery)",
+    key: `home.gallery.${i + 1}`, page: "Home", section: "Life at FBC Ojodu (gallery)",
     label: `Photo ${i + 1}`, default: src, shape: "landscape" as const,
   })),
-  { key: "home.cta", page: "Home", section: "Plan your visit", label: "Pastor Victor (cut-out)", default: PASTOR_IMAGES.welcomeCutout, shape: "cutout" },
+  { key: "home.cta", page: "Home", section: "Plan your visit", label: "Senior Pastor (cut-out)", default: PASTOR_IMAGES.welcomeCutout, shape: "cutout" },
 
   // About
-  { key: "about.banner", page: "About", section: "Page banner", label: "Banner", default: CH("sunday-service"), shape: "banner" },
-  { key: "about.story", page: "About", section: "Our story", label: "Large photo", default: CH("worship-wide"), shape: "landscape" },
-  { key: "about.storyPortrait", page: "About", section: "Our story", label: "Photo beside the second paragraph", default: CH("go-and-pastor-victor"), shape: "portrait" },
-  { key: "leaders.generalOverseerAbout", page: "About", section: "Our leadership", label: "Prophet Samson Oluwamodede", default: LEADER_IMAGES.generalOverseerAlt, shape: "portrait" },
-  { key: "about.pastorSpotlight", page: "About", section: "Pastor spotlight", label: "Pastor Victor (cut-out)", default: PASTOR_IMAGES.fullCutout, shape: "cutout" },
+  { key: "about.banner", page: "About", section: "Page banner", label: "Banner", default: IMG("sunday-service"), shape: "banner" },
+  { key: "about.story", page: "About", section: "Our story", label: "Large photo", default: IMG("choir"), shape: "landscape" },
+  { key: "about.storyPortrait", page: "About", section: "Our story", label: "Photo beside the second paragraph", default: IMG("family-2"), shape: "portrait" },
+  { key: "about.pastorSpotlight", page: "About", section: "Pastor spotlight", label: "Senior Pastor (cut-out)", default: PASTOR_IMAGES.fullCutout, shape: "cutout" },
 
   // Other pages
-  { key: "events.banner", page: "Events", section: "Page banner", label: "Banner", default: CH("celebration"), shape: "banner" },
-  { key: "counseling.banner", page: "Counseling", section: "Page banner", label: "Banner", default: CH("prayer"), shape: "banner" },
-  { key: "counseling.pastor", page: "Counseling", section: "Pastor photo", label: "Pastor photo", default: PASTOR_IMAGES.smile, shape: "portrait" },
-  { key: "give.banner", page: "Give", section: "Page banner", label: "Banner", default: CH("offering"), shape: "banner" },
-  { key: "contact.banner", page: "Contact", section: "Page banner", label: "Banner", default: CH("mens-fellowship"), shape: "banner" },
-  { key: "contact.photo", page: "Contact", section: "Photo beside the details", label: "Photo", default: CH("general-overseer-ministering"), shape: "landscape" },
-  { key: "join.banner", page: "Join", section: "Page banner", label: "Banner", default: CH("family-celebration"), shape: "banner" },
-  { key: "join.photo", page: "Join", section: "Photo beside the form", label: "Photo", default: CH("womens-fellowship"), shape: "portrait" },
+  { key: "events.banner", page: "Events", section: "Page banner", label: "Banner", default: IMG("fellowship"), shape: "banner" },
+  { key: "counseling.banner", page: "Counseling", section: "Page banner", label: "Banner", default: IMG("prayer"), shape: "banner" },
+  { key: "counseling.pastor", page: "Counseling", section: "Pastor photo", label: "Pastor photo", default: PASTOR_IMAGES.portrait, shape: "portrait" },
+  { key: "give.banner", page: "Give", section: "Page banner", label: "Banner", default: IMG("hospitality"), shape: "banner" },
+  { key: "contact.banner", page: "Contact", section: "Page banner", label: "Banner", default: IMG("youth"), shape: "banner" },
+  { key: "contact.photo", page: "Contact", section: "Photo beside the details", label: "Photo", default: IMG("choir"), shape: "landscape" },
+  { key: "join.banner", page: "Join", section: "Page banner", label: "Banner", default: IMG("worship"), shape: "banner" },
+  { key: "join.photo", page: "Join", section: "Photo beside the form", label: "Photo", default: IMG("worship"), shape: "portrait" },
 ];
 
 export const SLOT_BY_KEY = new Map(IMAGE_SLOTS.map((s) => [s.key, s]));

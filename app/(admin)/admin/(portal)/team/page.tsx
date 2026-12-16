@@ -10,7 +10,7 @@ import { removeAdmin, revokeInvite, setRole } from "./actions";
 export const metadata = { title: "Team" };
 
 const fmt = (d: Date | null) =>
-  d ? d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "America/Indiana/Indianapolis" }) : "Never";
+  d ? d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "Africa/Lagos" }) : "Never";
 
 export default async function TeamPage() {
   const me = await requireFullAdmin();

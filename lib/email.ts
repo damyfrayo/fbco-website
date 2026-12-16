@@ -2,7 +2,7 @@ import { churchEmailTextFooter, renderChurchEmail, type EmailFooterInfo } from "
 
 /**
  * Minimal email sender using Resend's HTTP API (https://resend.com).
- * Set RESEND_API_KEY and EMAIL_FROM (e.g. "PCCG Indianapolis <no-reply@yourdomain.org>").
+ * Set RESEND_API_KEY and EMAIL_FROM (e.g. "FBC Ojodu <no-reply@yourdomain.org>").
  * Without them, nothing is sent and callers fall back to showing a copyable link.
  */
 export function isEmailConfigured() {
@@ -83,11 +83,11 @@ export function adminInviteEmail(p: {
   const hello = first ? `Hi ${first},` : "Hello,";
   const who = p.inviter ? `${p.inviter} has added you` : "You have been added";
   const role = p.role === "admin" ? "an admin" : "an editor";
-  const bodyText = `${hello}\n\n${who} as ${role} on the PCCG Indianapolis website, so you can help keep events, members and church details up to date.\n\nTo get started, open the link below and choose a password. It works once and is valid until ${p.expires}.\n\n${p.link}\n\nIf this was not meant for you, you can ignore this email and nothing will change.\n\nThank you for serving.`;
+  const bodyText = `${hello}\n\n${who} as ${role} on the FBC Ojodu website, so you can help keep events, members and church details up to date.\n\nTo get started, open the link below and choose a password. It works once and is valid until ${p.expires}.\n\n${p.link}\n\nIf this was not meant for you, you can ignore this email and nothing will change.\n\nThank you for serving.`;
   const button = `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:6px 0 24px;"><tr><td style="background:#11103a;border-radius:6px;"><a href="${esc(p.link)}" style="display:inline-block;padding:12px 24px;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:bold;color:#ffffff;text-decoration:none;">Set up my account</a></td></tr></table>`;
   const bodyHtml = [
     `<p>${esc(hello)}</p>`,
-    `<p>${esc(who)} as <strong>${role}</strong> on the PCCG Indianapolis website, so you can help keep events, members and church details up to date.</p>`,
+    `<p>${esc(who)} as <strong>${role}</strong> on the FBC Ojodu website, so you can help keep events, members and church details up to date.</p>`,
     `<p>To get started, choose a password using the button below. The link works once and is valid until ${esc(p.expires)}.</p>`,
     button,
     `<p style="font-size:13px;color:#6b6a7d;">If the button does not open, copy this into your browser:<br><span style="word-break:break-all;">${esc(p.link)}</span></p>`,
@@ -95,7 +95,7 @@ export function adminInviteEmail(p: {
     `<p>Thank you for serving.</p>`,
   ].join("");
   return {
-    subject: "Your access to the PCCG Indianapolis website",
+    subject: "Your access to the FBC Ojodu website",
     text: `${bodyText}\n\n${churchEmailTextFooter(p.footer)}`,
     html: renderChurchEmail({ bodyHtml, footer: p.footer, preheader: "Choose a password to start helping with the church website." }),
   };

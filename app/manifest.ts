@@ -4,7 +4,7 @@ import { SITE_DESCRIPTION } from "@/lib/seo";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${siteConfig.name} Indianapolis`,
+    name: siteConfig.name,
     short_name: siteConfig.shortName,
     description: SITE_DESCRIPTION,
     start_url: "/",

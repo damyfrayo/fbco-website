@@ -23,7 +23,7 @@ export default function GiveBand({ intro, onlineUrl, onlineLabel }: { intro: str
             </BlurReveal>
             <BlurReveal>
               <h2 className="font-display text-[clamp(2.75rem,6vw,5.5rem)] leading-[0.92] text-[#11103a]">
-                Give to <span className="text-gold-600">PCCG</span>
+                Give to <span className="text-gold-600">FBC Ojodu</span>
               </h2>
             </BlurReveal>
           </div>

@@ -24,7 +24,7 @@ export async function GET() {
   return new Response(body, {
     headers: {
       "Content-Type": "text/csv; charset=utf-8",
-      "Content-Disposition": `attachment; filename="pccg-members-${date}.csv"`,
+      "Content-Disposition": `attachment; filename="fbc-ojodu-members-${date}.csv"`,
     },
   });
 }

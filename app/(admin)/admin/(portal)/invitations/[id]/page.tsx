@@ -27,7 +27,7 @@ export const metadata = { title: "Invitation details" };
 const dateFormat = new Intl.DateTimeFormat("en-US", {
   dateStyle: "medium",
   timeStyle: "short",
-  timeZone: "America/Indiana/Indianapolis",
+  timeZone: "Africa/Lagos",
 });
 
 function audienceLabel(audience: string) {
@@ -187,7 +187,7 @@ export default async function InvitationDetailsPage({
                 )}
                 {invitation.scheduledAt && (
                   <p className="mt-2 text-xs text-muted-foreground">
-                    Scheduled for {dateFormat.format(invitation.scheduledAt)} Indianapolis time
+                    Scheduled for {dateFormat.format(invitation.scheduledAt)} Lagos time
                   </p>
                 )}
               </div>

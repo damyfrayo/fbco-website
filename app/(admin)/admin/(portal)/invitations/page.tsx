@@ -10,7 +10,7 @@ export const metadata = { title: "Invitations" };
 const dateFormat = new Intl.DateTimeFormat("en-US", {
   dateStyle: "medium",
   timeStyle: "short",
-  timeZone: "America/Indiana/Indianapolis",
+  timeZone: "Africa/Lagos",
 });
 
 function statusTone(status: string): "neutral" | "success" | "warning" {
@@ -35,7 +35,7 @@ export default async function InvitationsPage() {
     <>
       <PageTitle
         title="Invitations"
-        description="Send service announcements and reminders to registered PCCG members."
+        description="Send service announcements and reminders to registered FBC Ojodu members."
         actions={<Link href="/admin/invitations/new" className={buttonClass()}><Plus className="h-4 w-4" /> New message</Link>}
       />
       <Card>
@@ -57,7 +57,7 @@ export default async function InvitationsPage() {
                     {audienceLabel(invitation.audience)} · {invitation.recipientCount} recipient{invitation.recipientCount === 1 ? "" : "s"} · Created {dateFormat.format(invitation.createdAt)}
                   </p>
                   {invitation.scheduledAt && (
-                    <p className="mt-1 text-xs text-muted-foreground">Scheduled for {dateFormat.format(invitation.scheduledAt)} Indianapolis time</p>
+                    <p className="mt-1 text-xs text-muted-foreground">Scheduled for {dateFormat.format(invitation.scheduledAt)} Lagos time</p>
                   )}
                 </div>
                 <div className="flex items-center gap-2">

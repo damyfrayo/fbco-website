@@ -1,5 +1,5 @@
-/** All church times are Indianapolis local time. */
-export const CHURCH_TZ = "America/Indiana/Indianapolis";
+/** All church times are Lagos local time (WAT, UTC+1, no daylight saving). */
+export const CHURCH_TZ = "Africa/Lagos";
 
 /** Offset (ms) of a timezone from UTC at a given instant. */
 function tzOffset(date: Date, timeZone: string) {

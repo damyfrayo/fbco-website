@@ -6,7 +6,7 @@
  * Outlook, Apple Mail and phone mail apps. No server-only imports, so the
  * admin composer can show an exact preview in the browser.
  */
-import { GATHERINGS } from "@/lib/content";
+import { gathering } from "@/lib/content";
 import { SITE_URL } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 
@@ -188,7 +188,7 @@ ${opts.preheader ? `<div style="display:none;max-height:0;overflow:hidden;">${es
 export function churchEmailTextFooter(footer: EmailFooterInfo, unsubscribeUrl?: string) {
   const lines = [
     "--",
-    `${siteConfig.name}, Indianapolis`,
+    `${siteConfig.name}, ${siteConfig.region}`,
     footer.address.replace(/\n/g, ", "),
     [footer.phone, footer.email].filter(Boolean).join(" | "),
   ];
@@ -202,13 +202,12 @@ export function churchEmailTextFooter(footer: EmailFooterInfo, unsubscribeUrl?: 
 /* Square brackets mark the bits to fill in before sending.           */
 /* ------------------------------------------------------------------ */
 
-const pastor = `${siteConfig.leaders.headPastor.title} ${siteConfig.leaders.headPastor.name}`;
-const sign = (closing: string) => `<p>${closing}<br>${pastor}<br>PCCG Indianapolis</p>`;
-const g = (id: string) => GATHERINGS.find((x) => x.id === id)!;
-const sunday = g("01");
-const bible = g("02");
-const prayer = g("03");
-const VENUE = `<a href="https://www.google.com/maps/search/?api=1&amp;query=3821+West+34th+Street+Indianapolis+IN+46222">3821 West 34th Street, Indianapolis, IN 46222</a>`;
+const pastor = `${siteConfig.leaders.seniorPastor.title} ${siteConfig.leaders.seniorPastor.name}`;
+const sign = (closing: string) => `<p>${closing}<br>${pastor}<br>FBC Ojodu</p>`;
+const sunday = gathering("sunday-service");
+const bible = gathering("bible-study");
+const prayer = gathering("prayer");
+const VENUE = `<a href="https://www.google.com/maps/search/?api=1&amp;query=First+Baptist+Church+Ojodu+3%2F5+Church+Street+Ojodu+Lagos">3/5 Church Street, Ojodu Abiodun, by Berger bus stop, Lagos</a>`;
 const details = (rows: [string, string][]) =>
   `<blockquote>${rows.map(([label, value]) => `<p><strong>${label}:</strong> ${value}</p>`).join("")}</blockquote>`;
 
@@ -243,15 +242,15 @@ export const INVITATION_TEMPLATES: InvitationTemplate[] = [
         ["Service", `${sunday.title}, ${sunday.day} at ${sunday.time}`],
         ["Venue", VENUE],
       ]),
-      "<p>If you can, come a few minutes early. There is always someone at the door to say hello and help you find a seat. And if there is a friend or neighbor you have been meaning to bring along, this is a good week to do it.</p>",
+      "<p>If you can, come a few minutes early. There is always someone at the door to say hello and help you find a seat. And if there is a friend or neighbour you have been meaning to bring along, this is a good week to do it.</p>",
       "<p>See you on Sunday.</p>",
       sign("God bless you,"),
     ].join(""),
   },
   {
     id: "prayer",
-    label: "Prayer night",
-    subject: `Prayer night this ${prayer.day}`,
+    label: "Prayer meeting",
+    subject: `Prayer meeting this ${prayer.day}`,
     body: [
       "<p>Dear {{first_name}},</p>",
       `<p>We are gathering for prayer this ${prayer.day}, and you are welcome to join us.</p>`,
@@ -260,7 +259,7 @@ export const INVITATION_TEMPLATES: InvitationTemplate[] = [
         ["Time", prayer.time],
         ["Venue", VENUE],
       ]),
-      "<p>Whatever you are carrying at the moment, bring it with you. We will be praying for our families, for work and finances, for healing and for this city.</p>",
+      "<p>Whatever you are carrying at the moment, bring it with you. We will be praying for our families, for work and finances, for healing and for our nation.</p>",
       "<p>If there is something you would like us to pray about and you cannot make it, reply to this email. Only the pastoral team will read it.</p>",
       sign("In His service,"),
     ].join(""),

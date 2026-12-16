@@ -12,22 +12,22 @@ import { siteConfig } from "@/lib/site";
 export const metadata = {
   title: "About",
   description:
-    "Who we are: the story, beliefs and leadership of Prayer Centre Church of God, Indianapolis, led by Pastor Victor Oluwamodede.",
+    "Who we are: the story, beliefs and leadership of First Baptist Church, Ojodu, Lagos, led by Rev'd Dr. Godwin Samson Ayandare.",
   alternates: { canonical: "/about" },
   openGraph: {
     type: "website",
-    siteName: "Prayer Centre Church of God Indianapolis",
+    siteName: "First Baptist Church, Ojodu",
     images: [
       {
         url: "/og.jpg",
         width: 1200,
         height: 630,
-        alt: "Prayer Centre Church of God, Indianapolis",
+        alt: "First Baptist Church, Ojodu",
       },
     ],
-    title: "About | PCCG Indianapolis",
+    title: "About | FBC Ojodu",
     description:
-      "Who we are: the story, beliefs and leadership of Prayer Centre Church of God, Indianapolis, led by Pastor Victor Oluwamodede.",
+      "Who we are: the story, beliefs and leadership of First Baptist Church, Ojodu, Lagos, led by Rev'd Dr. Godwin Samson Ayandare.",
     url: "/about",
   },
 };
@@ -43,7 +43,7 @@ export default async function AboutPage() {
         title="Who we are"
         image={img("about.banner")}
       >
-        {siteConfig.name} {siteConfig.tagline}, {siteConfig.location}.
+        {siteConfig.name}, {siteConfig.region}. Founded {siteConfig.founded}.
       </PageHeader>
 
       <section className="container-void">
@@ -58,7 +58,7 @@ export default async function AboutPage() {
               <div className="relative aspect-video overflow-hidden rounded-3xl">
                 <Image
                   src={img("about.story")}
-                  alt="Worship at PCCG Indianapolis"
+                  alt="Worship at First Baptist Church, Ojodu"
                   fill
                   sizes="(max-width: 1280px) 100vw, 70vw"
                   className="object-cover"
@@ -81,18 +81,30 @@ export default async function AboutPage() {
                   <div className="relative mx-auto aspect-[3/4] max-w-[340px] overflow-hidden rounded-3xl">
                     <Image
                       src={img("about.storyPortrait")}
-                      alt="Prophet Samson Oluwamodede with Pastor Victor Oluwamodede in the United States"
+                      alt="Church family at First Baptist Church, Ojodu"
                       fill
                       sizes="(max-width: 768px) 340px, 28vw"
                       className="object-cover object-top"
                     />
                   </div>
                   <figcaption className="mx-auto mt-3 max-w-[340px] text-sm text-muted-foreground">
-                    Our G.O & Pastor Victor on evangelical mission in the United
-                    States.
+                    The Loving People: our church family in Ojodu.
                   </figcaption>
                 </figure>
               </BlurReveal>
+            </div>
+            <div className="grid gap-6 md:grid-cols-2">
+              {[
+                { label: "Our vision", text: ABOUT.vision },
+                { label: "Our mission", text: ABOUT.mission },
+              ].map((v) => (
+                <BlurReveal key={v.label} className="h-full">
+                  <div className="dark h-full rounded-3xl bg-background p-8 text-foreground md:p-10">
+                    <p className="text-xs font-bold tracking-[0.3em] text-highlight uppercase">{v.label}</p>
+                    <p className="mt-4 text-xl leading-relaxed md:text-2xl">{v.text}</p>
+                  </div>
+                </BlurReveal>
+              ))}
             </div>
           </div>
         </div>

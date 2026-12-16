@@ -36,7 +36,7 @@ export function SocialLinks({ contact, className = "" }: { contact: Settings["co
             href={s.href}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`PCCG on ${s.label}`}
+            aria-label={`FBC Ojodu on ${s.label}`}
             className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:border-gold-400 hover:bg-gold-500 hover:text-[#11103a]"
           >
             <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="currentColor" aria-hidden>

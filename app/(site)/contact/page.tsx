@@ -12,22 +12,22 @@ import { siteConfig } from "@/lib/site";
 export const metadata = {
   title: "Contact",
   description:
-    "Visit or contact Prayer Centre Church of God in Indianapolis, Indiana: address, service times, phone and email.",
+    "Visit or contact First Baptist Church, Ojodu in Lagos: address, service times, phone and email.",
   alternates: { canonical: "/contact" },
   openGraph: {
     type: "website",
-    siteName: "Prayer Centre Church of God Indianapolis",
+    siteName: "First Baptist Church, Ojodu",
     images: [
       {
         url: "/og.jpg",
         width: 1200,
         height: 630,
-        alt: "Prayer Centre Church of God, Indianapolis",
+        alt: "First Baptist Church, Ojodu",
       },
     ],
-    title: "Contact | PCCG Indianapolis",
+    title: "Contact | FBC Ojodu",
     description:
-      "Visit or contact Prayer Centre Church of God in Indianapolis, Indiana: address, service times, phone and email.",
+      "Visit or contact First Baptist Church, Ojodu in Lagos: address, service times, phone and email.",
     url: "/contact",
   },
 };
@@ -53,7 +53,7 @@ export default async function ContactPage() {
           <div className="relative aspect-video overflow-hidden rounded-3xl md:aspect-21/9">
             <Image
               src={img("contact.photo")}
-              alt="Worship at PCCG Indianapolis"
+              alt="Worship at First Baptist Church, Ojodu"
               fill
               sizes="100vw"
               className="object-cover"

@@ -50,7 +50,7 @@ export function AdminSidebar({
       <div className="mb-8 flex items-center gap-3 px-2">
         <Image src="/logo.png" alt="" width={36} height={36} />
         <div className="leading-tight">
-          <p className="text-sm font-semibold">PCCG Indianapolis</p>
+          <p className="text-sm font-semibold">FBC Ojodu</p>
           <p className="text-xs text-muted-foreground">Admin portal</p>
         </div>
       </div>
@@ -104,7 +104,7 @@ export function AdminTopBar({ role }: { role: string }) {
       <div className="flex items-center justify-between px-4 py-3">
         <div className="flex items-center gap-2">
           <Image src="/logo.png" alt="" width={28} height={28} />
-          <span className="text-sm font-semibold">PCCG Admin</span>
+          <span className="text-sm font-semibold">FBC Ojodu Admin</span>
         </div>
         <div className="flex items-center gap-1">
           <form action={signOut}>

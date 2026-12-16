@@ -6,9 +6,9 @@ import { getUpcomingEvents } from "@/lib/events";
 
 export const metadata = {
   title: "Events",
-  description: "Upcoming services, programs and events at Prayer Centre Church of God (PCCG) in Indianapolis, Indiana.",
+  description: "Upcoming services, programs and events at First Baptist Church, Ojodu in Lagos.",
   alternates: { canonical: "/events" },
-  openGraph: { type: "website", siteName: "Prayer Centre Church of God Indianapolis", images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Prayer Centre Church of God, Indianapolis" }], title: "Events | PCCG Indianapolis", description: "Upcoming services, programs and events at Prayer Centre Church of God (PCCG) in Indianapolis, Indiana.", url: "/events" },
+  openGraph: { type: "website", siteName: "First Baptist Church, Ojodu", images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "First Baptist Church, Ojodu" }], title: "Events | FBC Ojodu", description: "Upcoming services, programs and events at First Baptist Church, Ojodu in Lagos.", url: "/events" },
 };
 export const dynamic = "force-dynamic";
 
@@ -18,7 +18,7 @@ export default async function EventsPage() {
   return (
     <main>
       <PageHeader eyebrow="What's on" title="Upcoming events" image={img("events.banner")}>
-        Services, programs and gatherings at PCCG Indianapolis. Everyone is welcome.
+        Services, programs and gatherings at FBC Ojodu. Everyone is welcome.
       </PageHeader>
       <section className="container-void">
         {events.length === 0 ? (

@@ -42,7 +42,7 @@ export default function EventsRail({ events }: { events: PublicEvent[] }) {
       <BlurReveal><h2 className="title">Upcoming <span className="text-highlight">events</span></h2></BlurReveal>
       <BlurReveal>
         <p className="mt-4 text-lg font-light text-muted-foreground xl:text-5xl xl:leading-tight xl:text-foreground">
-          Programs, services and gatherings coming up at PCCG Indianapolis.
+          Programs, services and gatherings coming up at FBC Ojodu.
         </p>
       </BlurReveal>
       <BlurReveal>

@@ -166,7 +166,7 @@ export function InvitationForm({
           <div>
             <Label
               htmlFor="scheduledAt"
-              hint="Indianapolis time. The invitation will send the message at this time."
+              hint="Lagos time. The invitation will send the message at this time."
             >
               Schedule for
             </Label>

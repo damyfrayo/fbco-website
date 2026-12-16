@@ -13,7 +13,7 @@ export type PublicEvent = {
   summary: string;
 };
 
-const FALLBACK_IMAGE = "/images/church/sunday-service.webp";
+const FALLBACK_IMAGE = "/images/sample/choir.jpg";
 
 function toPublic(e: ChurchEvent): PublicEvent {
   return {
@@ -21,7 +21,7 @@ function toPublic(e: ChurchEvent): PublicEvent {
     title: e.title,
     category: e.category || "Event",
     startsAt: e.startsAt.toISOString(),
-    location: e.location || "PCCG Indianapolis",
+    location: e.location || "FBC Ojodu",
     image: e.imageUrl || FALLBACK_IMAGE,
     summary: e.description || "",
   };

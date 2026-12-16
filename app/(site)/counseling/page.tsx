@@ -8,9 +8,9 @@ import { formatClock } from "@/lib/time";
 
 export const metadata = {
   title: "Counseling",
-  description: "Pastoral counseling at PCCG Indianapolis: see available session times or reach out to our resident pastor for prayer and support.",
+  description: "Pastoral counseling at FBC Ojodu: see available session times or reach out to our resident pastor for prayer and support.",
   alternates: { canonical: "/counseling" },
-  openGraph: { type: "website", siteName: "Prayer Centre Church of God Indianapolis", images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Prayer Centre Church of God, Indianapolis" }], title: "Counseling | PCCG Indianapolis", description: "Pastoral counseling at PCCG Indianapolis: see available session times or reach out to our resident pastor for prayer and support.", url: "/counseling" },
+  openGraph: { type: "website", siteName: "First Baptist Church, Ojodu", images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "First Baptist Church, Ojodu" }], title: "Counseling | FBC Ojodu", description: "Pastoral counseling at FBC Ojodu: see available session times or reach out to our resident pastor for prayer and support.", url: "/counseling" },
 };
 export const dynamic = "force-dynamic";
 
