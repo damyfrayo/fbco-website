@@ -100,7 +100,7 @@ export default function Hero({
       {/* 1. Scrolling photo columns on the right, in the background (fade out toward the text) */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -inset-y-10 right-0 flex w-full gap-3 select-none [mask-image:linear-gradient(to_left,black_55%,transparent)] md:w-[46%] md:gap-4 lg:w-[38%]"
+        className="pointer-events-none absolute -inset-y-10 right-0 flex w-full gap-3 select-none [mask-image:linear-gradient(to_left,black_55%,transparent)] md:w-[46%] md:gap-4 lg:w-[38%] 2xl:w-[26%]"
       >
         {COLUMNS.map((c, i) => (
           <ImageColumn key={i} {...c} />
@@ -125,7 +125,7 @@ export default function Hero({
           fill
           priority
           sizes="(max-width: 768px) 60vw, 40vw"
-          className="object-contain object-bottom-left opacity-20 mix-blend-luminosity [mask-image:linear-gradient(to_bottom,black_45%,transparent),linear-gradient(to_left,transparent,black_45%)] [mask-composite:intersect]"
+          className="object-contain object-bottom-left opacity-40 mix-blend-luminosity [mask-image:linear-gradient(to_bottom,black_45%,transparent),linear-gradient(to_left,transparent,black_45%)] [mask-composite:intersect]"
         />
       </motion.div>
 
@@ -134,18 +134,20 @@ export default function Hero({
       {/* 4. Centred content */}
       <motion.div
         style={{ opacity, scale, y, filter }}
-        className="relative z-20 mx-auto flex h-full max-w-7xl flex-col items-center justify-center px-container pt-20 text-center will-change-[opacity,transform,filter]"
+        className="relative z-20 mx-auto flex h-full max-w-7xl flex-col items-center justify-center px-container pt-20 text-center 2xl:mx-0 2xl:max-w-none 2xl:items-start 2xl:pr-[28%] 2xl:pl-[36%] 2xl:text-left will-change-[opacity,transform,filter]"
       >
-        <h1 className="font-display text-[clamp(2.5rem,6.5vw,6rem)] leading-[0.92] text-white">
+        <h1 className="font-display text-[clamp(2.5rem,6.5vw,6rem)] leading-[0.92] text-white 2xl:text-[4.3vw]">
           {HERO_HEADLINE.line1}
           <br />
           {HERO_HEADLINE.lead}{" "}
+          {/* Wide screens: the highlight gets its own line, beside the pastors' portrait */}
+          <br className="hidden 2xl:inline" />
           <span className="whitespace-nowrap text-highlight">{HERO_HEADLINE.highlight}</span>
         </h1>
 
         {/* <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg md:text-xl">{HERO_TAGLINE}</p> */}
 
-        <div className="mt-10 md:mt-20 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+        <div className="mt-10 md:mt-20 flex flex-wrap items-center justify-center gap-3 sm:gap-4 2xl:mt-14 2xl:justify-start">
           <a
             href="https://www.youtube.com/channel/UCmPRCkZ8MwmS4kn-u_UnKKQ"
             target="_blank"
