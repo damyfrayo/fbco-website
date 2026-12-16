@@ -117,7 +117,7 @@ export default function Hero({
       <motion.div
         style={{ opacity }}
         aria-hidden
-        className="pointer-events-none absolute bottom-0 left-0 aspect-[687/854] h-[62%] select-none md:h-[88%]"
+        className="pointer-events-none absolute bottom-0 -left-[4vw] hidden aspect-[1004/1100] h-[70%] select-none xl:block 2xl:left-0 2xl:h-[78%]"
       >
         <Image
           src={cutout}
@@ -125,7 +125,7 @@ export default function Hero({
           fill
           priority
           sizes="(max-width: 768px) 60vw, 40vw"
-          className="object-contain object-bottom-left opacity-25 mix-blend-luminosity [mask-image:linear-gradient(to_bottom,black_55%,transparent),linear-gradient(to_left,transparent,black_35%)] [mask-composite:intersect] md:opacity-35"
+          className="object-contain object-bottom-left opacity-20 mix-blend-luminosity [mask-image:linear-gradient(to_bottom,black_45%,transparent),linear-gradient(to_left,transparent,black_45%)] [mask-composite:intersect]"
         />
       </motion.div>
 
@@ -134,13 +134,13 @@ export default function Hero({
       {/* 4. Centred content */}
       <motion.div
         style={{ opacity, scale, y, filter }}
-        className="relative z-20 mx-auto flex h-full max-w-6xl flex-col items-center justify-center px-container pt-20 text-center will-change-[opacity,transform,filter]"
+        className="relative z-20 mx-auto flex h-full max-w-7xl flex-col items-center justify-center px-container pt-20 text-center will-change-[opacity,transform,filter]"
       >
-        <h1 className="font-display text-[clamp(4.0rem,6.5vw,6.5rem)] leading-[0.92] text-white">
+        <h1 className="font-display text-[clamp(2.5rem,6.5vw,6rem)] leading-[0.92] text-white">
           {HERO_HEADLINE.line1}
           <br />
           {HERO_HEADLINE.lead}{" "}
-          <span className="text-highlight">{HERO_HEADLINE.highlight}</span>
+          <span className="whitespace-nowrap text-highlight">{HERO_HEADLINE.highlight}</span>
         </h1>
 
         {/* <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg md:text-xl">{HERO_TAGLINE}</p> */}
