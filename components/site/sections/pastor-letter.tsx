@@ -14,12 +14,12 @@ export default async function PastorLetter() {
         aside={
           <div className="flex items-end gap-5 sm:gap-8">
             {/* Cut-out of the Senior Pastor and his wife beside the heading */}
-            <div className="relative aspect-[1004/1100] w-[42%] max-w-[300px] shrink-0">
+            <div className="relative aspect-[1004/1100] w-[55%] max-w-[400px] shrink-0">
               <Image
                 src={img("home.pastorLetter")}
                 alt={`${seniorPastor.title} ${seniorPastor.name} and Pastor (Mrs) Ruth Ayandare`}
                 fill
-                sizes="(max-width: 640px) 42vw, 300px"
+                sizes="(max-width: 640px) 55vw, 400px"
                 className="object-contain object-bottom"
               />
             </div>
