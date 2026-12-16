@@ -56,7 +56,7 @@ export default async function ContactPage() {
               alt="Worship at First Baptist Church, Ojodu"
               fill
               sizes="100vw"
-              className="object-cover"
+              className="object-cover object-[50%_15%]"
             />
           </div>
         </div>

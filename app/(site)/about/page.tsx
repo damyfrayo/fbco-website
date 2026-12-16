@@ -58,10 +58,10 @@ export default async function AboutPage() {
               <div className="relative aspect-video overflow-hidden rounded-3xl">
                 <Image
                   src={img("about.story")}
-                  alt="Worship at First Baptist Church, Ojodu"
+                  alt="Rev'd Dr. Godwin Samson Ayandare at First Baptist Church, Ojodu"
                   fill
                   sizes="(max-width: 1280px) 100vw, 70vw"
-                  className="object-cover"
+                  className="object-cover object-[50%_25%]"
                 />
               </div>
             </BlurReveal>
@@ -81,14 +81,14 @@ export default async function AboutPage() {
                   <div className="relative mx-auto aspect-[3/4] max-w-[340px] overflow-hidden rounded-3xl">
                     <Image
                       src={img("about.storyPortrait")}
-                      alt="Church family at First Baptist Church, Ojodu"
+                      alt="Rev'd Dr. and Pastor (Mrs) Ayandare"
                       fill
                       sizes="(max-width: 768px) 340px, 28vw"
                       className="object-cover object-top"
                     />
                   </div>
                   <figcaption className="mx-auto mt-3 max-w-[340px] text-sm text-muted-foreground">
-                    The Loving People: our church family in Ojodu.
+                    Our Senior Pastor, Rev'd Dr. Godwin Samson Ayandare, and Pastor (Mrs) Ruth Ayandare.
                   </figcaption>
                 </figure>
               </BlurReveal>

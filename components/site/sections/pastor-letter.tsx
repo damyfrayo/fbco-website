@@ -13,13 +13,13 @@ export default async function PastorLetter() {
       <PaperReveal
         aside={
           <div className="flex items-end gap-5 sm:gap-8">
-            {/* Full-length cut-out of the Senior Pastor standing beside the heading */}
-            <div className="relative aspect-[422/1285] w-[30%] max-w-[190px] shrink-0">
+            {/* Cut-out of the Senior Pastor and his wife beside the heading */}
+            <div className="relative aspect-[1004/1100] w-[42%] max-w-[300px] shrink-0">
               <Image
                 src={img("home.pastorLetter")}
-                alt={`${seniorPastor.title} ${seniorPastor.name}`}
+                alt={`${seniorPastor.title} ${seniorPastor.name} and Pastor (Mrs) Ruth Ayandare`}
                 fill
-                sizes="(max-width: 640px) 30vw, 190px"
+                sizes="(max-width: 640px) 42vw, 300px"
                 className="object-contain object-bottom"
               />
             </div>

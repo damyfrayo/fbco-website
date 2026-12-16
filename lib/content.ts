@@ -4,9 +4,8 @@
  * events (Admin > Events), contact details and giving (Admin > Settings), counseling (Admin > Counseling),
  * and every photo (Admin > Site photos).
  *
- * PHOTOS: until the church's own photos are added, sections use neutral stock photos from
- * /public/images/sample and simple placeholders from /public/images/placeholder.
- * Real church photos go in /public/images/church.
+ * PHOTOS: the pastors' photos are in /public/images/church (WebP; cut-outs have transparent backgrounds).
+ * Other sections still use neutral stock photos from /public/images/sample until more church photos arrive.
  */
 
 export type Gathering = {
@@ -22,8 +21,6 @@ export type Gathering = {
 const IMG = (n: string) => `/images/sample/${n}.jpg`;
 /** The church's own photos (compressed WebP in /public/images/church). */
 export const CH = (n: string) => `/images/church/${n}.webp`;
-/** Simple placeholders for leader portraits and cut-outs. */
-const PH = (n: string) => `/images/placeholder/${n}`;
 
 /** Hero headline, from the church's statement: extending the love of Christ to all nations. */
 export const HERO_HEADLINE = {
@@ -36,12 +33,12 @@ export const HERO_TAGLINE =
   "Preaching the Gospel of Jesus Christ and making disciples in Ojodu and beyond. Come as you are; there is a seat for you here.";
 
 export const HERO_IMAGES = {
-  colA: [IMG("choir"), IMG("prayer"), IMG("worship"), IMG("bible-study"), IMG("fellowship"), IMG("children")],
-  colB: [IMG("sunday-service"), IMG("family-2"), IMG("hospitality"), IMG("outreach"), IMG("youth"), IMG("media")],
+  colA: [CH("senior-pastor-preaching"), IMG("choir"), CH("communion-table"), IMG("fellowship"), CH("senior-pastor-smiling"), IMG("children")],
+  colB: [CH("pastors-red-stole"), IMG("family-2"), CH("senior-pastor-white-agbada"), IMG("outreach"), CH("pastors-yellow-wall"), IMG("youth")],
 };
 
 export const QUICK_LINKS = [
-  { eyebrow: "Who we are", title: "About us", href: "/about", image: IMG("sunday-service") },
+  { eyebrow: "Who we are", title: "About us", href: "/about", image: CH("senior-pastor-white-agbada") },
   { eyebrow: "Become part of the family", title: "Connect with us", href: "/join", image: IMG("worship") },
   { eyebrow: "What's coming up", title: "Events", href: "/events", image: IMG("choir") },
 ];
@@ -123,13 +120,13 @@ export const GALLERY = {
   heading: "Life at FBC Ojodu",
   copy: "Moments of worship, prayer and fellowship from our church family in Ojodu.",
   images: [
+    CH("communion-table"),
     IMG("choir"),
-    IMG("worship"),
-    IMG("prayer"),
+    CH("senior-pastor-preaching"),
     IMG("hospitality"),
+    CH("pastors-blue"),
     IMG("children"),
-    IMG("fellowship"),
-    IMG("sunday-service"),
+    CH("senior-pastor-smiling"),
     IMG("outreach"),
   ],
 };
@@ -226,15 +223,20 @@ export const CHURCH_FAMILY = {
 
 /** Senior Pastor photos. Cut-outs are people on a transparent background. */
 export const PASTOR_IMAGES = {
-  portrait: PH("senior-pastor.jpg"),
-  fullCutout: PH("cutout.png"),
-  welcomeCutout: PH("cutout.png"),
+  /** Counseling page: warm, approachable portrait. */
+  portrait: CH("senior-pastor-smiling"),
+  /** Home "A note from our pastor" (cut-out of the Senior Pastor and his wife). */
+  letterCutout: CH("pastors-cutout-embrace"),
+  /** About "Meet our pastor" panel (cut-out). */
+  spotlightCutout: CH("pastors-cutout-seated"),
+  /** "You belong here" call to action (cut-out). */
+  welcomeCutout: CH("pastors-cutout-standing"),
 };
 
 /** Faint portrait blended into the home hero (a cut-out). */
-export const HERO_CUTOUT = PH("cutout.png");
+export const HERO_CUTOUT = CH("pastors-cutout-embrace");
 
 export const LEADER_IMAGES = {
-  seniorPastor: PH("senior-pastor.jpg"),
-  pastorWife: PH("pastor-wife.jpg"),
+  seniorPastor: CH("senior-pastor-pulpit"),
+  pastorWife: CH("pastor-ruth-ayandare"),
 };

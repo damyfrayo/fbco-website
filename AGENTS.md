@@ -93,7 +93,7 @@ _reference/             ORIGINAL source of the animation repos - read-only refer
 - [x] Member registration form + server action (+ duplicate-email handling)
 - [x] Admin: members list/search/export, events CMS, counseling, settings
 - [x] Port Driftime paper-reveal (pastor's letter) and ORBITS-CARDS (gallery)
-- [ ] Leaders' photos (Senior Pastor and wife): placeholders for now
+- [x] Leaders' photos (Senior Pastor and wife) in /public/images/church, incl. couple cut-outs
 - [x] Spam protection (lib/spam.ts): honeypot, signed time trap, link check, DB rate limits,
       optional Google reCAPTCHA or Cloudflare Turnstile; admin sign-in rate limited
 - [x] SEO (lib/seo.ts): metadata + canonicals per page, OG/Twitter image, robots.txt,

@@ -47,7 +47,7 @@ export const IMAGE_SLOTS: ImageSlot[] = [
     key: `home.hero.right.${i + 1}`, page: "Home", section: "Opening banner: scrolling photos (right column)",
     label: `Photo ${i + 1}`, default: src, shape: "portrait" as const,
   })),
-  { key: "home.hero.cutout", page: "Home", section: "Opening banner: faded portrait on the left", label: "Senior Pastor (cut-out)", default: HERO_CUTOUT, shape: "cutout" },
+  { key: "home.hero.cutout", page: "Home", section: "Opening banner: faded portrait on the left", label: "Pastors (cut-out)", default: HERO_CUTOUT, shape: "cutout" },
   ...QUICK_LINKS.map((q) => ({
     key: `home.welcome.${q.href.slice(1)}`, page: "Home", section: "You belong here (cards)",
     label: q.title, default: q.image, shape: "portrait" as const,
@@ -60,20 +60,20 @@ export const IMAGE_SLOTS: ImageSlot[] = [
     key: `home.ministries.${i + 1}`, page: "Home", section: "Ministries",
     label: m.title, default: m.image, shape: "landscape" as const,
   })),
-  { key: "home.pastorLetter", page: "Home", section: "Note from our pastor", label: "Senior Pastor (cut-out)", default: PASTOR_IMAGES.fullCutout, shape: "cutout" },
+  { key: "home.pastorLetter", page: "Home", section: "Note from our pastor", label: "Pastors (cut-out)", default: PASTOR_IMAGES.letterCutout, shape: "cutout" },
   { key: "leaders.seniorPastor", page: "Home", section: "Our leadership", label: "Rev'd Dr. Godwin Samson Ayandare", default: LEADER_IMAGES.seniorPastor, shape: "portrait" },
   { key: "leaders.pastorWife", page: "Home", section: "Our leadership", label: "Pastor (Mrs) Ruth Ayandare", default: LEADER_IMAGES.pastorWife, shape: "portrait" },
   ...GALLERY.images.map((src, i) => ({
     key: `home.gallery.${i + 1}`, page: "Home", section: "Life at FBC Ojodu (gallery)",
     label: `Photo ${i + 1}`, default: src, shape: "landscape" as const,
   })),
-  { key: "home.cta", page: "Home", section: "Plan your visit", label: "Senior Pastor (cut-out)", default: PASTOR_IMAGES.welcomeCutout, shape: "cutout" },
+  { key: "home.cta", page: "Home", section: "Plan your visit", label: "Pastors (cut-out)", default: PASTOR_IMAGES.welcomeCutout, shape: "cutout" },
 
   // About
   { key: "about.banner", page: "About", section: "Page banner", label: "Banner", default: IMG("sunday-service"), shape: "banner" },
-  { key: "about.story", page: "About", section: "Our story", label: "Large photo", default: IMG("choir"), shape: "landscape" },
-  { key: "about.storyPortrait", page: "About", section: "Our story", label: "Photo beside the second paragraph", default: IMG("family-2"), shape: "portrait" },
-  { key: "about.pastorSpotlight", page: "About", section: "Pastor spotlight", label: "Senior Pastor (cut-out)", default: PASTOR_IMAGES.fullCutout, shape: "cutout" },
+  { key: "about.story", page: "About", section: "Our story", label: "Large photo", default: "/images/church/senior-pastor-white-agbada.webp", shape: "landscape" },
+  { key: "about.storyPortrait", page: "About", section: "Our story", label: "Photo beside the second paragraph", default: "/images/church/pastors-red-stole.webp", shape: "portrait" },
+  { key: "about.pastorSpotlight", page: "About", section: "Pastor spotlight", label: "Pastors (cut-out)", default: PASTOR_IMAGES.spotlightCutout, shape: "cutout" },
 
   // Other pages
   { key: "events.banner", page: "Events", section: "Page banner", label: "Banner", default: IMG("fellowship"), shape: "banner" },
@@ -81,7 +81,7 @@ export const IMAGE_SLOTS: ImageSlot[] = [
   { key: "counseling.pastor", page: "Counseling", section: "Pastor photo", label: "Pastor photo", default: PASTOR_IMAGES.portrait, shape: "portrait" },
   { key: "give.banner", page: "Give", section: "Page banner", label: "Banner", default: IMG("hospitality"), shape: "banner" },
   { key: "contact.banner", page: "Contact", section: "Page banner", label: "Banner", default: IMG("youth"), shape: "banner" },
-  { key: "contact.photo", page: "Contact", section: "Photo beside the details", label: "Photo", default: IMG("choir"), shape: "landscape" },
+  { key: "contact.photo", page: "Contact", section: "Photo beside the details", label: "Photo", default: "/images/church/pastors-yellow-wall.webp", shape: "landscape" },
   { key: "join.banner", page: "Join", section: "Page banner", label: "Banner", default: IMG("worship"), shape: "banner" },
   { key: "join.photo", page: "Join", section: "Photo beside the form", label: "Photo", default: IMG("worship"), shape: "portrait" },
 ];
