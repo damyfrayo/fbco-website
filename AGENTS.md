@@ -1,0 +1,116 @@
+# AGENTS.md - Prayer Centre Church of God (PCCG), Indianapolis (website)
+
+Context for any AI coding agent (Claude, Antigravity/Gemini, etc.) working in this repo.
+
+## What this is
+
+Public website + member registration + admin portal for the **Prayer Centre Church of God, Indianapolis (US branch)**.
+
+- General Overseer: **Prophet Samson Oluwamodede**
+- Indianapolis Lead Pastor: **Pastor Victor Oluwamodede**
+- Design inspiration: joincci.org, thelightnationchurch.com
+
+## Stack
+
+Next.js 16 (App Router, Turbopack) · React 19 · TypeScript · **Tailwind CSS v4** (CSS-first, tokens in `app/globals.css`) ·
+shadcn/ui (Radix) · Framer Motion · Lenis smooth scroll · GSAP · three + @react-three/fiber ·
+**Neon Postgres** via **Drizzle ORM** (`@neondatabase/serverless`, HTTP driver) · Zod validation.
+Base template: github.com/xkintaro/kintarowwwards (MIT) - its shell (navbar, preloader, cursor, theme, UI primitives) is reused.
+
+## Layout
+
+```
+app/
+  layout.tsx            root: <html>, fonts, ThemeProvider only
+  (site)/               PUBLIC site - has the animated shell (preloader, cursor, Lenis, shader page transition)
+  (admin)/admin/        ADMIN portal - plain, NO animations
+    login/              sign-in page
+    (portal)/           protected area: dashboard, members, events, invitations, settings
+components/
+  animations/           page-transition, paper-reveal (Driftime), orbit-cards - all ported
+  layout/ effects/ ui/ widgets/   from the template
+  site/sections/        home sections: hero, welcome, pastor-letter, gatherings, ministries, events-rail, church-family, leadership, cta
+  site/  admin/         feature components
+db/schema.ts            members, events (with category), invitations, site_settings, admin_users
+db/index.ts             await getDb(): Neon when DATABASE_URL is a postgres URL; PGlite (local folder) for pglite:// or when unset in dev
+db/migrations/          SQL migrations (drizzle-kit generate); PGlite applies them automatically
+db/seed-data.ts         sample events (auto-seeded into a fresh local DB; `npm run db:seed` for Neon)
+lib/auth.ts             scrypt passwords + HMAC-signed session cookie; requireAdmin() in every admin page AND server action
+lib/settings.ts         admin-editable JSON settings: contact, giving, counseling (getSetting / saveSetting)
+lib/events.ts           public event queries; lib/time.ts: Indianapolis timezone helpers
+lib/site.ts             static identity + NAV_LINKS
+lib/validators.ts       Zod schemas shared by forms and server actions
+lib/content.ts          SAMPLE public-site content (events, service times, copy) - to be replaced by DB/site_settings
+public/images/sample/   generated placeholder photos - replace with real ones (same file names)
+components/illustrations.tsx  original single-line SVG illustrations
+_reference/             ORIGINAL source of the animation repos - read-only reference, excluded from tsc/eslint
+```
+
+## Rules
+
+1. **Animations only under `(site)`.** Never import preloader/cursor/Lenis/shader transition into `/admin`.
+2. Internal links on the public site use `TransitionLink` (components/animations/page-transition.tsx), not `next/link`.
+3. Every animation must respect `prefers-reduced-motion`, clean up on unmount (`gsap.context().revert()`, dispose three.js resources), and be a `"use client"` component.
+4. Use semantic Tailwind tokens (`bg-background`, `text-primary`, `border-border`, …) - not hard-coded hex - so light/dark both work. Brand colours: `navy-*`, `brand-*` (logo blue), `gold-*` (bell).
+5. DB access only in server code (`db/` is `server-only`). Validate all input with Zod on the server, even if the client validated too.
+6. Never commit `.env.local`. Add new env vars to `.env.example`.
+7. Admin-editable content (address, service times, socials, hero text) goes in `site_settings`, not hard-coded.
+8. The church's abbreviation is **PCCG**, never "PCC". **Never use em dashes** in copy, code comments or docs (owner's rule).
+9. Visual style (owner's direction): white/light by default, navy "islands" via the `dark` class (pastor letter, CTA, footer, photo overlays).
+   Headings use **Anton** (`font-display` / `.title`), UPPERCASE (applied in globals.css), with ONE key phrase coloured `text-highlight` (logo blue on white, gold on navy) - the joincci.org / thelightnationchurch.com pattern.
+   Photo-led layout like those sites: full-bleed photo hero with a flat navy overlay, labelled photo cards, service times as photo cards, a solid brand-blue CTA band.
+   Section backgrounds are solid tints (`bg-tint-blue`, `bg-tint-cream`). **No decorative gradients, glows or blurred blobs** - they read as "vibe-coded".
+   Use plenty of photos (rounded-3xl) and the line illustrations in `components/illustrations.tsx` (bell, Bible, dove).
+10. Next.js 16 notes: `params`/`searchParams` are async; `middleware.ts` was renamed `proxy.ts` - check the Next docs before relying on either.
+
+## Commands
+
+`npm run dev` · `npm run build` · `npm run lint` · `npm run typecheck` ·
+`npm run db:generate` / `db:migrate` / `db:push` / `db:studio` (need `DATABASE_URL` in `.env.local`)
+
+## Admin portal (/admin)
+
+- **No public sign-up.** /admin/login is sign-in only. Accounts are created ONLY by accepting an invite
+  (admin_invites table, lib/invites.ts, /admin/invite/[token]). Invites: Admin > Team (admin role only) or
+  `npm run admin:invite -- email "Name"` for the first admin. Tokens are stored as SHA-256 hashes, single use, 7 days.
+- Roles: `admin` (everything, incl. Team and Giving settings) and `editor` (members, events, counseling, contact settings, own password). Always keep >= 1 admin.
+- Sections: Dashboard, Members (search, CSV export, delete), Events (create/edit/publish/feature/delete),
+  Counseling (on/off toggle, session times, resident pastor contact), Invitations (placeholder), Team (invite, roles, remove), Settings (contact and own password for editors; Giving for admins only).
+- Admin forms use `useFormAction` (components/admin/use-form-action.ts), not `<form action>`, so React doesn't reset them after submit.
+
+## Status / roadmap
+
+- [x] Project scaffold, brand tokens, shell, shader page transition, DB schema, admin skeleton
+- [ ] Neon connected (`npm run db:migrate`), AUTH_SECRET set
+- [x] Admin auth: invite-only accounts (Team page + CLI), roles, sign in/out, rate-limited, route protection
+- [x] Public site: home, about, events (+ detail), join, contact, give, counseling
+- [x] Member registration form + server action (+ duplicate-email handling)
+- [x] Admin: members list/search/export, events CMS, counseling, settings
+- [x] Port Driftime paper-reveal (pastor's letter) and ORBITS-CARDS (gallery)
+- [x] Leaders' photos (General Overseer, Pastor Victor), Pexels stock for the rest
+- [x] Spam protection (lib/spam.ts): honeypot, signed time trap, link check, DB rate limits,
+      optional Google reCAPTCHA or Cloudflare Turnstile; admin sign-in rate limited
+- [x] SEO (lib/seo.ts): metadata + canonicals per page, OG/Twitter image, robots.txt,
+      sitemap.xml (pages + events), manifest, Church + Event JSON-LD, security headers
+- [ ] Admin: Invitations page = emails to MEMBERS about programs (Resend, same keys as team invites)
+- [ ] Event image uploads (currently a path or URL)
+- [ ] Real church photos to replace Pexels stock; real address, phone, email, giving link
+- [ ] Domain + deploy (Vercel + Neon), NEXT_PUBLIC_SITE_URL, Google Search Console
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

@@ -1,0 +1,15 @@
+export const CHURCH_IMAGE_OPTIONS = [
+  { label: "Worship service", file: "worship-wide" },
+  { label: "Prayer", file: "prayer" },
+  { label: "Prayer night", file: "prayer-night" },
+  { label: "Women worshipping", file: "women-worship" },
+  { label: "Celebration", file: "celebration" },
+  { label: "Family celebration", file: "family-celebration" },
+  { label: "Women's fellowship", file: "womens-fellowship" },
+  { label: "Men's fellowship", file: "mens-fellowship" },
+  { label: "Sunday service", file: "sunday-service" },
+  { label: "Child dedication", file: "child-dedication" },
+  { label: "General Overseer ministering", file: "general-overseer-ministering" },
+  { label: "Welcome", file: "welcome" },
+  { label: "Offering", file: "offering" },
+].map((image) => ({ ...image, url: `/images/church/${image.file}.webp` }));
