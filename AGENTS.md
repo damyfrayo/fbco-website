@@ -66,7 +66,7 @@ _reference/             ORIGINAL source of the animation repos - read-only refer
    Photo-led layout like those sites: full-bleed photo hero with a flat navy overlay, labelled photo cards, service times as photo cards, a solid brand-blue CTA band.
    Section backgrounds are solid tints (`bg-tint-blue`, `bg-tint-cream`). **No decorative gradients, glows or blurred blobs** - they read as "vibe-coded".
    Use plenty of photos (rounded-3xl) and the line illustrations in `components/illustrations.tsx` (bell, Bible, dove).
-    The logo in /public/logo.png is a TEMPORARY text logo until the church supplies its real one.
+    The church logo (blue ring, red heart, open Bible, "The Loving People", Psalm 133:1) is in /public/logo.png; original in _reference/brand/logo-original.png.
 10. Next.js 16 notes: `params`/`searchParams` are async; `middleware.ts` was renamed `proxy.ts` - check the Next docs before relying on either.
 
 ## Commands
@@ -100,7 +100,8 @@ _reference/             ORIGINAL source of the animation repos - read-only refer
       sitemap.xml (pages + events), manifest, Church + Event JSON-LD, security headers
 - [ ] Admin: Invitations page = emails to MEMBERS about programs (Resend, same keys as team invites)
 - [ ] Event image uploads (currently a path or URL)
-- [ ] Real church logo and photos to replace the temporary logo and stock photos
+- [x] Real church logo
+- [ ] Real church photos to replace the stock photos
 - [ ] Giving details (bank account / online link) in Admin > Settings
 - [x] Rebranded from PCCG Indianapolis to FBC Ojodu (identity, copy, service times, contact, timezone, SEO)
 - [ ] Domain + deploy (Vercel + Neon), NEXT_PUBLIC_SITE_URL, Google Search Console
