@@ -117,7 +117,7 @@ export default function Hero({
       <motion.div
         style={{ opacity }}
         aria-hidden
-        className="pointer-events-none absolute bottom-0 -left-[4vw] hidden aspect-[1004/1100] h-[70%] select-none xl:block 2xl:left-0 2xl:h-[78%]"
+        className="pointer-events-none absolute bottom-0 -left-[3vw] hidden aspect-[1004/1100] h-[72%] select-none 2xl:block"
       >
         <Image
           src={cutout}
