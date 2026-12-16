@@ -58,7 +58,7 @@ export const WELCOME = {
     "First Baptist Church, Ojodu has been a home for families by Berger since 1980. We are known as The Loving People, and whether you are visiting for the first time, searching for God or looking for a church to call home, there is a seat for you here.",
 };
 
-/** Placeholder letter: the Senior Pastor should review and approve this wording. */
+/** Placeholder letter: the Lead Pastor should review and approve this wording. */
 export const PASTOR_LETTER = {
   heading: "Welcome home.",
   paragraphs: [
@@ -167,21 +167,15 @@ export const ABOUT = {
   ],
 };
 
-/** Leader profiles. Short on purpose until the church provides biographies. */
-export const LEADER_BIOS = {
-  seniorPastor: {
-    role: "Senior Pastor",
-    note: "First Baptist Church, Ojodu",
-    roles: [] as string[],
-    bio: [] as string[],
-  },
-  pastorWife: {
-    role: "Pastor",
-    note: "Wife of the Senior Pastor",
-    roles: [] as string[],
-    bio: [] as string[],
-  },
-};
+/**
+ * The Diaconate: the church's deacons and deaconesses, shown under "Our leadership".
+ * The section stays hidden until at least one entry is added. Example:
+ *   { title: "Dn.", name: "Samuel Adeyemi", image: CH("deacon-samuel-adeyemi") },
+ *   { title: "Dns.", name: "Grace Okafor" },   // no photo yet: shows initials
+ * Put photos in /public/images/church as WebP.
+ */
+export type Deacon = { title: string; name: string; image?: string };
+export const DIACONATE: Deacon[] = [];
 
 export const MINISTRIES = [
   {
@@ -221,11 +215,11 @@ export const CHURCH_FAMILY = {
   images: [IMG("family-2"), IMG("fellowship"), IMG("hospitality"), IMG("youth")],
 };
 
-/** Senior Pastor photos. Cut-outs are people on a transparent background. */
+/** Lead Pastor photos. Cut-outs are people on a transparent background. */
 export const PASTOR_IMAGES = {
   /** Counseling page: warm, approachable portrait. */
   portrait: CH("senior-pastor-smiling"),
-  /** Home "A note from our pastor" (cut-out of the Senior Pastor and his wife). */
+  /** Home "A note from our pastor" (cut-out of the Lead Pastor and his wife). */
   letterCutout: CH("pastors-cutout-embrace"),
   /** About "Meet our pastor" panel (cut-out). */
   spotlightCutout: CH("pastors-cutout-seated"),
@@ -237,6 +231,6 @@ export const PASTOR_IMAGES = {
 export const HERO_CUTOUT = CH("pastors-cutout-embrace");
 
 export const LEADER_IMAGES = {
-  seniorPastor: CH("senior-pastor-pulpit"),
-  pastorWife: CH("pastor-ruth-ayandare"),
+  /** "Our leadership": the Lead Pastor and his wife together. */
+  leadPastor: CH("pastors-studio"),
 };

@@ -202,7 +202,7 @@ export function churchEmailTextFooter(footer: EmailFooterInfo, unsubscribeUrl?: 
 /* Square brackets mark the bits to fill in before sending.           */
 /* ------------------------------------------------------------------ */
 
-const pastor = `${siteConfig.leaders.seniorPastor.title} ${siteConfig.leaders.seniorPastor.name}`;
+const pastor = `${siteConfig.leaders.leadPastor.title} ${siteConfig.leaders.leadPastor.name}`;
 const sign = (closing: string) => `<p>${closing}<br>${pastor}<br>FBC Ojodu</p>`;
 const sunday = gathering("sunday-service");
 const bible = gathering("bible-study");

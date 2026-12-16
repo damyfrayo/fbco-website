@@ -88,7 +88,7 @@ export default async function AboutPage() {
                     />
                   </div>
                   <figcaption className="mx-auto mt-3 max-w-[340px] text-sm text-muted-foreground">
-                    Our Senior Pastor, Rev&apos;d Dr. Godwin Samson Ayandare, and Pastor (Mrs) Ruth Ayandare.
+                    Our Lead Pastor, Rev&apos;d Dr. Godwin Samson Ayandare, and Pastor (Mrs) Ruth Ayandare.
                   </figcaption>
                 </figure>
               </BlurReveal>

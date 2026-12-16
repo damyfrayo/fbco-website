@@ -75,7 +75,7 @@ function ImageColumn({
 /**
  * Full-bleed hero (reference: thelightnationchurch.com, celebrationchurch.org):
  * scrolling photo wall in the background under a navy veil, a centred headline with one
- * coloured phrase, and two pill buttons. Keeps the particles and a faint portrait of the Senior Pastor.
+ * coloured phrase, and two pill buttons. Keeps the particles and a faint portrait of the Lead Pastor.
  */
 export default function Hero({
   photos = DEFAULT_PHOTOS,
@@ -113,7 +113,7 @@ export default function Hero({
         className="pointer-events-none absolute inset-0 bg-[#0a0a28]/70"
       />
 
-      {/* 3. The Senior Pastor, on the far left, blended into the navy */}
+      {/* 3. The Lead Pastor, on the far left, blended into the navy */}
       <motion.div
         style={{ opacity }}
         aria-hidden

@@ -58,9 +58,9 @@ export default async function Footer() {
             Leadership
           </p>
           <p>
-            <span className="text-muted-foreground">Senior Pastor</span>
+            <span className="text-muted-foreground">Lead Pastor</span>
             <br />
-            {leaders.seniorPastor.title} {leaders.seniorPastor.name}
+            {leaders.leadPastor.title} {leaders.leadPastor.name}
           </p>
           <p>
             <span className="text-muted-foreground">Pastor</span>

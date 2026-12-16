@@ -8,7 +8,7 @@ import { siteConfig } from "@/lib/site";
 /** Full-length cut-out of the resident pastor on a light blue panel, with a personal invitation. */
 export default async function PastorSpotlight() {
   const img = await siteImages();
-  const { seniorPastor } = siteConfig.leaders;
+  const { leadPastor } = siteConfig.leaders;
   return (
     <section className="bg-background py-20 md:py-28">
       <div className="container mx-auto px-container">
@@ -16,7 +16,7 @@ export default async function PastorSpotlight() {
           <div className="relative mx-auto mt-10 h-[420px] w-full max-w-[300px] md:h-[600px] md:max-w-none">
             <Image
               src={img("about.pastorSpotlight")}
-              alt={`${seniorPastor.title} ${seniorPastor.name}`}
+              alt={`${leadPastor.title} ${leadPastor.name}`}
               fill
               sizes="(max-width: 768px) 300px, 40vw"
               className="object-contain object-bottom"
@@ -30,13 +30,13 @@ export default async function PastorSpotlight() {
             </BlurReveal>
             <BlurReveal>
               <h2 className="font-display text-[clamp(2.75rem,6vw,5.5rem)] leading-[0.92]">
-                {seniorPastor.title}{" "}
-                <span className="text-highlight">{seniorPastor.name}</span>
+                {leadPastor.title}{" "}
+                <span className="text-highlight">{leadPastor.name}</span>
               </h2>
             </BlurReveal>
             <BlurReveal>
               <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted-foreground md:text-xl">
-                Senior Pastor of First Baptist Church, Ojodu, serving alongside
+                Lead Pastor of First Baptist Church, Ojodu, serving alongside
                 his wife, Pastor (Mrs) Ruth Ayandare. Need prayer, counsel or
                 just someone to talk to? He would love to meet you.
               </p>

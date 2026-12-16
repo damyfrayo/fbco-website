@@ -6,11 +6,11 @@ import { gathering } from "@/lib/content";
 import { siteImages } from "@/lib/site-images-server";
 import { siteConfig } from "@/lib/site";
 
-/** Closing call to action: navy, with the Senior Pastor welcoming you in. */
+/** Closing call to action: navy, with the Lead Pastor welcoming you in. */
 export default async function Cta() {
   const img = await siteImages();
   const sunday = gathering("sunday-service");
-  const { seniorPastor } = siteConfig.leaders;
+  const { leadPastor } = siteConfig.leaders;
   return (
     <section className="dark relative overflow-hidden border-b border-border bg-background text-foreground">
       <div className="relative z-10 container mx-auto grid items-end gap-10 px-container pt-24 md:pt-32 lg:grid-cols-[1fr_auto]">
@@ -48,7 +48,7 @@ export default async function Cta() {
         <div className="relative hidden h-[min(62vh,540px)] w-[min(34vw,440px)] lg:block">
           <Image
             src={img("home.cta")}
-            alt={`${seniorPastor.title} ${seniorPastor.name}`}
+            alt={`${leadPastor.title} ${leadPastor.name}`}
             fill
             sizes="500px"
             className="object-contain object-bottom"

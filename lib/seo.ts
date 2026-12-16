@@ -86,8 +86,8 @@ export function churchJsonLd(contact: Settings["contact"]) {
     employee: [
       {
         "@type": "Person",
-        name: `${siteConfig.leaders.seniorPastor.title} ${siteConfig.leaders.seniorPastor.name}`,
-        jobTitle: "Senior Pastor",
+        name: `${siteConfig.leaders.leadPastor.title} ${siteConfig.leaders.leadPastor.name}`,
+        jobTitle: "Lead Pastor",
       },
       {
         "@type": "Person",

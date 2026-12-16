@@ -7,8 +7,9 @@ Context for any AI coding agent (Claude, Antigravity/Gemini, etc.) working in th
 Public website + member registration + admin portal for **First Baptist Church, Ojodu** ("The Loving People"),
 3/5 Church Street, Ojodu Abiodun, by Berger bus stop, Lagos, Nigeria. Founded 27 April 1980. Nigerian Baptist Convention.
 
-- Senior Pastor: **Rev'd Dr. Godwin Samson Ayandare**
-- Pastor (Mrs) **Ruth Ayandare** (wife of the Senior Pastor)
+- Lead Pastor: **Rev'd Dr. Godwin Samson Ayandare**
+- Pastor (Mrs) **Ruth Ayandare** (wife of the Lead Pastor)
+- Leadership = the Lead Pastor (shown with his wife) + the Diaconate (7 deacons and deaconesses, `DIACONATE` in lib/content.ts)
 - Statement: "Extending the love of Christ to all nations by preaching the Gospel and through discipleship"
 - All church times are Lagos time (`Africa/Lagos`, WAT, UTC+1)
 - Adapted from a site originally built for another church; design inspiration: joincci.org, thelightnationchurch.com
@@ -93,7 +94,7 @@ _reference/             ORIGINAL source of the animation repos - read-only refer
 - [x] Member registration form + server action (+ duplicate-email handling)
 - [x] Admin: members list/search/export, events CMS, counseling, settings
 - [x] Port Driftime paper-reveal (pastor's letter) and ORBITS-CARDS (gallery)
-- [x] Leaders' photos (Senior Pastor and wife) in /public/images/church, incl. couple cut-outs
+- [x] Leaders' photos (Lead Pastor and wife) in /public/images/church, incl. couple cut-outs
 - [x] Spam protection (lib/spam.ts): honeypot, signed time trap, link check, DB rate limits,
       optional Google reCAPTCHA or Cloudflare Turnstile; admin sign-in rate limited
 - [x] SEO (lib/seo.ts): metadata + canonicals per page, OG/Twitter image, robots.txt,

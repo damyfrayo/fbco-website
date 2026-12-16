@@ -16,7 +16,7 @@ export const siteConfig = {
   /** Affiliation shown in the footer. */
   affiliation: "Nigerian Baptist Convention",
   leaders: {
-    seniorPastor: { title: "Rev'd Dr.", name: "Godwin Samson Ayandare" },
+    leadPastor: { title: "Rev'd Dr.", name: "Godwin Samson Ayandare" },
     pastorWife: { title: "Pastor (Mrs)", name: "Ruth Ayandare" },
   },
 } as const;

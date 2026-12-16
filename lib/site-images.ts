@@ -9,6 +9,7 @@ import {
   GATHERINGS,
   HERO_CUTOUT,
   HERO_IMAGES,
+  DIACONATE,
   LEADER_IMAGES,
   MINISTRIES,
   PASTOR_IMAGES,
@@ -61,8 +62,11 @@ export const IMAGE_SLOTS: ImageSlot[] = [
     label: m.title, default: m.image, shape: "landscape" as const,
   })),
   { key: "home.pastorLetter", page: "Home", section: "Note from our pastor", label: "Pastors (cut-out)", default: PASTOR_IMAGES.letterCutout, shape: "cutout" },
-  { key: "leaders.seniorPastor", page: "Home", section: "Our leadership", label: "Rev'd Dr. Godwin Samson Ayandare", default: LEADER_IMAGES.seniorPastor, shape: "portrait" },
-  { key: "leaders.pastorWife", page: "Home", section: "Our leadership", label: "Pastor (Mrs) Ruth Ayandare", default: LEADER_IMAGES.pastorWife, shape: "portrait" },
+  { key: "leaders.leadPastor", page: "Home", section: "Our leadership", label: "Lead Pastor (Rev'd Dr. and Pastor (Mrs) Ayandare)", default: LEADER_IMAGES.leadPastor, shape: "portrait" },
+  ...DIACONATE.filter((d) => d.image).map((d, i) => ({
+    key: `leaders.deacon.${i + 1}`, page: "Home", section: "Our leadership: the Diaconate",
+    label: `${d.title} ${d.name}`, default: d.image as string, shape: "portrait" as const,
+  })),
   ...GALLERY.images.map((src, i) => ({
     key: `home.gallery.${i + 1}`, page: "Home", section: "Life at FBC Ojodu (gallery)",
     label: `Photo ${i + 1}`, default: src, shape: "landscape" as const,
