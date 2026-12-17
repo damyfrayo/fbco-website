@@ -15,7 +15,10 @@ export default async function Footer() {
         <div className="space-y-4">
           <div className="flex items-center gap-3">
             <Image src="/logo.png" alt="" width={44} height={44} />
-            <span className="font-display text-lg">{siteConfig.shortName}</span>
+            <span className="flex flex-col font-display leading-[1.05]">
+              <span className="text-base">First Baptist Church</span>
+              <span className="text-base tracking-[0.18em] text-highlight">Ojodu</span>
+            </span>
           </div>
           <p className="max-w-xs text-sm text-muted-foreground">
             {siteConfig.name}, {siteConfig.region}. {siteConfig.tagline}.

@@ -189,8 +189,9 @@ export default function Navbar() {
           className="relative z-110 flex items-center gap-3 group"
         >
           <Image src="/logo.png" alt="" width={40} height={40} priority className="h-9 w-9 sm:h-10 sm:w-10" />
-          <span className="font-display text-base sm:text-lg text-foreground transition-all duration-300 group-hover:opacity-70">
-            {siteConfig.shortName}
+          <span className="flex flex-col font-display leading-[1.05] text-foreground transition-all duration-300 group-hover:opacity-70">
+            <span className="text-[0.8rem] tracking-[0.04em] sm:text-sm">First Baptist Church</span>
+            <span className="text-[0.8rem] tracking-[0.18em] text-highlight sm:text-sm">Ojodu</span>
           </span>
         </TransitionLink>
 
