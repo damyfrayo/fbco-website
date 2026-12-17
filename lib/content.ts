@@ -176,13 +176,13 @@ export const ABOUT = {
  */
 export type Deacon = { title: string; name: string; image?: string };
 export const DIACONATE: Deacon[] = [
-  { title: "Dn.", name: "Wasiu Samuel Adeyemi" },
-  { title: "Dn.", name: "Oluwakayode Alfred Oyediran" },
-  { title: "Dn.", name: "Michael Olumide Ibiloro" },
-  { title: "Dn.", name: "Adesakin 'Seyi Aderibigbe" },
-  { title: "Dn.", name: "Oluwabukola Reuben Oyediran" },
-  { title: "Dns.", name: "Martha Oluwanifemi Farayola" },
-  { title: "Dns.", name: "Ifeoluwa Okikiola Tayo-Oke" },
+  { title: "Dn.", name: "Wasiu Samuel Adeyemi", image: CH("deacon-wasiu-adeyemi") },
+  { title: "Dn.", name: "Oluwakayode Alfred Oyediran", image: CH("deacon-oluwakayode-oyediran") },
+  { title: "Dn.", name: "Michael Olumide Ibiloro", image: CH("deacon-michael-ibiloro") },
+  { title: "Dn.", name: "Adesakin 'Seyi Aderibigbe", image: CH("deacon-seyi-aderibigbe") },
+  { title: "Dn.", name: "Oluwabukola Reuben Oyediran", image: CH("deacon-oluwabukola-oyediran") },
+  { title: "Dns.", name: "Martha Oluwanifemi Farayola", image: CH("deaconess-martha-farayola") },
+  { title: "Dns.", name: "Ifeoluwa Okikiola Tayo-Oke", image: CH("deaconess-ifeoluwa-tayo-oke") },
 ];
 
 export const MINISTRIES = [
