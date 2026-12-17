@@ -5,6 +5,7 @@ import { PageHeader } from "@/components/site/page-header";
 import Leadership from "@/components/site/sections/leadership";
 import Cta from "@/components/site/sections/cta";
 import PastorSpotlight from "@/components/site/sections/pastor-spotlight";
+import History from "@/components/site/sections/history";
 import Image from "next/image";
 import { ABOUT, MANIFESTO } from "@/lib/content";
 import { siteConfig } from "@/lib/site";
@@ -109,6 +110,8 @@ export default async function AboutPage() {
           </div>
         </div>
       </section>
+
+      <History />
 
       <ManifestoFlow items={MANIFESTO} />
 

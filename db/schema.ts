@@ -195,3 +195,21 @@ export const uploads = pgTable("uploads", {
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
 export type Upload = typeof uploads.$inferSelect;
+
+/* ------------------------------------------------------------------ *
+ * Prayer requests - sent from the public /prayer page, read by the
+ * pastoral team in Admin > Prayer requests. Never shown publicly.
+ * ------------------------------------------------------------------ */
+export const prayerRequests = pgTable("prayer_requests", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  name: text("name"),
+  email: text("email"),
+  phone: text("phone"),
+  request: text("request").notNull(),
+  /** The person would like someone from the church to contact them. */
+  wantsContact: boolean("wants_contact").notNull().default(false),
+  /** "new" until someone on the team marks it as prayed for. */
+  status: text("status").notNull().default("new"),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+export type PrayerRequest = typeof prayerRequests.$inferSelect;

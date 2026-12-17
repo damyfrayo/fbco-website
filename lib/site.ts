@@ -13,6 +13,8 @@ export const siteConfig = {
   /** The church's nickname, used as a short tagline. */
   tagline: "The Loving People",
   founded: "27 April 1980",
+  /** The church YouTube channel (sermons page and "Watch live"). */
+  youtubeChannelId: "UCmPRCkZ8MwmS4kn-u_UnKKQ",
   /** Affiliation shown in the footer. */
   affiliation: "Nigerian Baptist Convention",
   leaders: {
@@ -24,10 +26,17 @@ export const siteConfig = {
 export const NAV_LINKS = [
   { name: "Home", href: "/" },
   { name: "About", href: "/about" },
+  { name: "Sermons", href: "/sermons" },
+  { name: "Ministries", href: "/ministries" },
   { name: "Events", href: "/events" },
-  { name: "Counseling", href: "/counseling" },
   { name: "Give", href: "/give" },
   { name: "Contact", href: "/contact" },
+] as const;
+
+/** Extra pages listed in the footer (they are in the Quick links menu, not the main bar). */
+export const FOOTER_EXTRA_LINKS = [
+  { name: "Prayer request", href: "/prayer" },
+  { name: "Counseling", href: "/counseling" },
 ] as const;
 
 export const JOIN_LINK = { name: "Join us", href: "/join" } as const;
@@ -37,9 +46,10 @@ export const QUICK_NAV = [
   { name: "Service times", href: "/#gatherings", note: "When we gather" },
   { name: "Plan a visit", href: "/contact", note: "Address and directions" },
   { name: "Upcoming events", href: "/events", note: "What's on" },
+  { name: "Prayer request", href: "/prayer", note: "We will pray with you" },
   { name: "Book counseling", href: "/counseling", note: "Talk to a pastor" },
   { name: "Give online", href: "/give", note: "Support the ministry" },
   { name: "Register as a member", href: "/join", note: "Stay connected" },
-  { name: "Watch online", href: "https://www.youtube.com/channel/UCmPRCkZ8MwmS4kn-u_UnKKQ", note: "FBC Ojodu on YouTube", external: true },
+  { name: "Sermons", href: "/sermons", note: "Watch recent messages" },
   { name: "Nigerian Baptist Convention", href: "https://www.nigerianbaptist.org", note: "Our convention", external: true },
 ] as const;

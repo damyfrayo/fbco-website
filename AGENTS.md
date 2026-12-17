@@ -109,6 +109,10 @@ _reference/             ORIGINAL source of the animation repos - read-only refer
 - [ ] Real church photos to replace the stock photos
 - [ ] Giving details (bank account / online link) in Admin > Settings
 - [x] Rebranded from PCCG Indianapolis to FBC Ojodu (identity, copy, service times, contact, timezone, SEO)
+- [x] Sermons page (/sermons): latest uploads from the YouTube channel feed (lib/youtube.ts, cached 1h), embedded player, falls back to a channel link
+- [x] Prayer requests: public /prayer form (same spam protection as Join) -> prayer_requests table -> Admin > Prayer requests (mark prayed, delete); dashboard count; optional email to the contact address via Resend
+- [x] Ministries page (/ministries) from MINISTRIES in lib/content.ts (optional leader / meets / details per ministry)
+- [ ] History timeline on About: fill HISTORY in lib/content.ts (shows once it has 2+ milestones)
 - [ ] Domain + deploy (Vercel + Neon), NEXT_PUBLIC_SITE_URL, Google Search Console
 
 <!-- BEGIN:nextjs-agent-rules -->

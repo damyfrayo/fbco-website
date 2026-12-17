@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { NAV_LINKS, JOIN_LINK, siteConfig } from "@/lib/site";
+import { NAV_LINKS, JOIN_LINK, FOOTER_EXTRA_LINKS, siteConfig } from "@/lib/site";
 import { TransitionLink } from "@/components/animations/page-transition";
 import { getSetting } from "@/lib/settings";
 import { GATHERINGS } from "@/lib/content";
@@ -43,7 +43,7 @@ export default async function Footer() {
             Explore
           </p>
           <ul className="space-y-3">
-            {[...NAV_LINKS, JOIN_LINK].map((l) => (
+            {[...NAV_LINKS, ...FOOTER_EXTRA_LINKS, JOIN_LINK].map((l) => (
               <li key={l.href}>
                 <TransitionLink
                   href={l.href}

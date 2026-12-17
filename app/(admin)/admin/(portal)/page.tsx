@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { and, count, desc, eq, gte } from "drizzle-orm";
-import { CalendarDays, HeartHandshake, UserPlus, Users } from "lucide-react";
+import { CalendarDays, HandHeart, HeartHandshake, UserPlus, Users } from "lucide-react";
 import { getDb, schema } from "@/db";
 import { requireAdmin } from "@/lib/auth";
 import { getSetting } from "@/lib/settings";
@@ -14,7 +14,7 @@ export default async function DashboardPage() {
   const db = await getDb();
   const monthAgo = daysAgo(30);
 
-  const [[{ total }], [{ recent }], upcoming, latest, counseling] = await Promise.all([
+  const [[{ total }], [{ recent }], upcoming, latest, counseling, [{ prayers }]] = await Promise.all([
     db.select({ total: count() }).from(schema.members),
     db.select({ recent: count() }).from(schema.members).where(gte(schema.members.createdAt, monthAgo)),
     db
@@ -25,19 +25,21 @@ export default async function DashboardPage() {
       .limit(4),
     db.select().from(schema.members).orderBy(desc(schema.members.createdAt)).limit(5),
     getSetting("counseling"),
+    db.select({ prayers: count() }).from(schema.prayerRequests).where(eq(schema.prayerRequests.status, "new")),
   ]);
 
   const stats = [
     { label: "Members", value: total, icon: Users, href: "/admin/members" },
     { label: "New in the last 30 days", value: recent, icon: UserPlus, href: "/admin/members" },
     { label: "Upcoming events", value: upcoming.length, icon: CalendarDays, href: "/admin/events" },
+    { label: "Prayer requests waiting", value: prayers, icon: HandHeart, href: "/admin/prayer" },
   ];
 
   return (
     <>
       <PageTitle title={`Welcome, ${admin.name.split(" ")[0]}`} description="Here is what's happening at FBC Ojodu." />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
         {stats.map((s) => (
           <Link key={s.label} href={s.href}>
             <Card className="h-full transition-colors hover:border-ring">

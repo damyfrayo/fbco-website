@@ -30,7 +30,7 @@ export default function Navbar() {
   const pathname = usePathname();
   const [pastHero, setPastHero] = useState(false);
   // Pages that open with a dark photo banner (home hero, inner-page photo headers, event pages).
-  const darkTop = pathname === "/" || /^\/(about|events|counseling|give|contact|join)(\/|$)/.test(pathname);
+  const darkTop = pathname === "/" || /^\/(about|events|counseling|give|contact|join|sermons|ministries|prayer)(\/|$)/.test(pathname);
   const bannerRatio = pathname === "/" ? 0.85 : 0.6;
   useMotionValueEvent(scrollY, "change", (v) => setPastHero(v > window.innerHeight * bannerRatio));
   // Frosted navy bar + white text while the navbar floats over a dark photo banner.

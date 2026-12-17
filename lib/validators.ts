@@ -35,3 +35,25 @@ export const eventSchema = z.object({
 });
 
 export type EventInput = z.infer<typeof eventSchema>;
+
+export const prayerRequestSchema = z
+  .object({
+    name: z.string().trim().max(120).optional().transform((v) => v || undefined),
+    email: z
+      .string()
+      .trim()
+      .toLowerCase()
+      .max(200)
+      .optional()
+      .transform((v) => v || undefined)
+      .refine((v) => !v || z.email().safeParse(v).success, "Enter a valid email"),
+    phone: z.string().trim().max(30).optional().transform((v) => v || undefined),
+    request: z.string().trim().min(5, "Please tell us what to pray about").max(3000, "Please keep it under 3000 characters"),
+    wantsContact: z.boolean().default(false),
+  })
+  .refine((d) => !d.wantsContact || d.email || d.phone, {
+    message: "Add an email or phone number so we can reach you",
+    path: ["phone"],
+  });
+
+export type PrayerRequestInput = z.infer<typeof prayerRequestSchema>;

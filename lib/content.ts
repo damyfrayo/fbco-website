@@ -185,7 +185,16 @@ export const DIACONATE: Deacon[] = [
   { title: "Dns.", name: "Ifeoluwa Okikiola Tayo-Oke", image: CH("deaconess-ifeoluwa-tayo-oke-white") },
 ];
 
-export const MINISTRIES = [
+/**
+ * Ministries (home page cards and the /ministries page).
+ * Optional fields show on /ministries once filled in:
+ *   leader: "Dns. Jane Doe"            who to speak to
+ *   meets: "Saturdays, 4:00 PM"        when the group meets
+ *   details: "A longer paragraph..."   more about the ministry
+ */
+export type Ministry = { title: string; text: string; image: string; leader?: string; meets?: string; details?: string };
+
+export const MINISTRIES: Ministry[] = [
   {
     title: "Youth",
     text: "Faith, friendship and purpose for teens and young adults.",
@@ -215,6 +224,19 @@ export const MINISTRIES = [
     title: "Evangelism & Missions",
     text: "Taking the Gospel of Jesus Christ to Ojodu, Lagos and the nations.",
     image: IMG("outreach"),
+  },
+];
+
+/**
+ * Church history timeline (About page). Hidden until it has at least two milestones.
+ * Add entries oldest first: { year: "1985", title: "First building", text: "Optional detail." }
+ */
+export type Milestone = { year: string; title: string; text?: string };
+export const HISTORY: Milestone[] = [
+  {
+    year: "1980",
+    title: "The church is founded",
+    text: "On 27 April 1980, members who had worshipped at First Baptist Church, Ikeja came together to plant a Baptist church in Ojodu.",
   },
 ];
 

@@ -2,6 +2,8 @@ import Image from "next/image";
 import { siteImages } from "@/lib/site-images-server";
 import { BlurReveal } from "@/components/effects/blur-reveal";
 import { MINISTRIES } from "@/lib/content";
+import { ArrowRight } from "lucide-react";
+import { TransitionLink } from "@/components/animations/page-transition";
 
 export default async function Ministries() {
   const img = await siteImages();
@@ -17,9 +19,15 @@ export default async function Ministries() {
             </BlurReveal>
           </div>
           <BlurReveal>
-            <p className="max-w-md text-lg text-muted-foreground">
-              Every member has a gift. Join a ministry and grow while you serve.
-            </p>
+            <div className="max-w-md">
+              <p className="text-lg text-muted-foreground">
+                Every member has a gift. Join a ministry and grow while you serve.
+              </p>
+              <TransitionLink href="/ministries" className="group mt-4 inline-flex items-center gap-2 font-semibold">
+                <span className="border-b-2 border-foreground/30 pb-0.5 transition-colors group-hover:border-foreground">All ministries</span>
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </TransitionLink>
+            </div>
           </BlurReveal>
         </div>
         <div className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">

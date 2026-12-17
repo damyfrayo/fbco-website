@@ -73,7 +73,7 @@ async function connect(): Promise<DB> {
 }
 
 /**
- * Self-healing schema for tables added after the first deploy (rate_limits, admin_invites),
+ * Self-healing schema for tables added after the first deploy (rate_limits, admin_invites, prayer_requests),
  * plus a one-time swap of old stock event photos for real church photos.
  * Neon databases set up with `db:push` can't run `db:migrate` cleanly, so the app creates
  * any missing newer tables itself. Every statement is idempotent; runs once per server instance.
@@ -104,6 +104,16 @@ async function ensureNewTables(client: { query: (q: string) => Promise<unknown> 
       "resend_email_id" text,
       "error" text,
       "sent_at" timestamp with time zone,
+      "created_at" timestamp with time zone DEFAULT now() NOT NULL
+    )`,
+    `CREATE TABLE IF NOT EXISTS "prayer_requests" (
+      "id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
+      "name" text,
+      "email" text,
+      "phone" text,
+      "request" text NOT NULL,
+      "wants_contact" boolean DEFAULT false NOT NULL,
+      "status" text DEFAULT 'new' NOT NULL,
       "created_at" timestamp with time zone DEFAULT now() NOT NULL
     )`,
     `CREATE TABLE IF NOT EXISTS "rate_limits" (

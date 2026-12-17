@@ -86,6 +86,9 @@ export const IMAGE_SLOTS: ImageSlot[] = [
   { key: "give.banner", page: "Give", section: "Page banner", label: "Banner", default: IMG("hospitality"), shape: "banner" },
   { key: "contact.banner", page: "Contact", section: "Page banner", label: "Banner", default: IMG("youth"), shape: "banner" },
   { key: "contact.photo", page: "Contact", section: "Photo beside the details", label: "Photo", default: "/images/church/pastors-yellow-wall.webp", shape: "landscape" },
+  { key: "ministries.banner", page: "Ministries", section: "Page banner", label: "Banner", default: IMG("choir"), shape: "banner" },
+  { key: "sermons.banner", page: "Sermons", section: "Page banner", label: "Banner", default: "/images/church/senior-pastor-pulpit.webp", shape: "banner" },
+  { key: "prayer.banner", page: "Prayer", section: "Page banner", label: "Banner", default: IMG("prayer"), shape: "banner" },
   { key: "join.banner", page: "Join", section: "Page banner", label: "Banner", default: IMG("worship"), shape: "banner" },
   { key: "join.photo", page: "Join", section: "Photo beside the form", label: "Photo", default: IMG("worship"), shape: "portrait" },
 ];
