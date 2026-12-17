@@ -64,7 +64,11 @@ async function connect(): Promise<DB> {
   const { neon } = await import("@neondatabase/serverless");
   const { drizzle } = await import("drizzle-orm/neon-http");
   const client = neon(url);
-  await ensureNewTables(client);
+  // Only patch in newer tables on a database that already has the core tables.
+  // A brand-new Neon database is set up by /admin/setup (which runs every migration);
+  // creating some tables here first would make those migrations fail.
+  const ready = (await client.query(`SELECT to_regclass('public.admin_users') AS t`)) as { t: string | null }[];
+  if (ready[0]?.t) await ensureNewTables(client);
   return drizzle(client, { schema });
 }
 

@@ -14,7 +14,13 @@ npm run admin:invite -- you@example.com "Your Name"     # prints a one-time link
 ```
 After that, admins invite everyone else from **Admin > Team**.
 
-## Connect Neon (production)
+## Connect Neon on Vercel (no terminal needed)
+1. Vercel project > Storage > add **Neon** (this sets `DATABASE_URL`).
+2. Settings > Environment Variables: add `AUTH_SECRET` (32+ random characters) and `SETUP_TOKEN` (16+ random characters). Redeploy.
+3. Open `/admin/setup`, enter the setup code, your name and email. It creates the tables and your admin account.
+4. Remove `SETUP_TOKEN` afterwards.
+
+## Connect Neon (production, from a terminal)
 ```bash
 cp .env.example .env.local    # set DATABASE_URL (Neon) and AUTH_SECRET
 npm run db:migrate            # create/update tables in Neon

@@ -77,6 +77,10 @@ _reference/             ORIGINAL source of the animation repos - read-only refer
 
 ## Admin portal (/admin)
 
+- **First-run setup (/admin/setup):** for a brand-new Neon database. Needs `SETUP_TOKEN` (16+ chars) in the environment.
+  Enter the token, your name and email: it runs every SQL migration in db/migrations (Neon HTTP migrator), then
+  creates the first admin invite and opens it. Refuses once any admin exists. Remove SETUP_TOKEN afterwards.
+  db/index.ts only runs ensureNewTables on Neon when admin_users already exists, so early visits can't block setup.
 - **No public sign-up.** /admin/login is sign-in only. Accounts are created ONLY by accepting an invite
   (admin_invites table, lib/invites.ts, /admin/invite/[token]). Invites: Admin > Team (admin role only) or
   `npm run admin:invite -- email "Name"` for the first admin. Tokens are stored as SHA-256 hashes, single use, 7 days.
@@ -88,7 +92,7 @@ _reference/             ORIGINAL source of the animation repos - read-only refer
 ## Status / roadmap
 
 - [x] Project scaffold, brand tokens, shell, shader page transition, DB schema, admin skeleton
-- [ ] Neon connected (`npm run db:migrate`), AUTH_SECRET set
+- [ ] Neon connected via Vercel integration, AUTH_SECRET + SETUP_TOKEN set, /admin/setup run
 - [x] Admin auth: invite-only accounts (Team page + CLI), roles, sign in/out, rate-limited, route protection
 - [x] Public site: home, about, events (+ detail), join, contact, give, counseling
 - [x] Member registration form + server action (+ duplicate-email handling)

@@ -12,6 +12,11 @@ const nextConfig: NextConfig = {
   },
   // PGlite (local development database) ships WebAssembly files; load it from node_modules.
   serverExternalPackages: ["@electric-sql/pglite"],
+  // The one-time setup page reads the SQL files in db/migrations at runtime.
+  outputFileTracingIncludes: {
+    "/admin/setup": ["./db/migrations/**/*"],
+    "/admin/*": ["./db/migrations/**/*"],
+  },
   // Pin the project root. Without this, a package-lock.json in your home folder makes
   // Turbopack treat the whole home folder as the project (slow, and confusing errors).
   turbopack: {
