@@ -175,7 +175,15 @@ export const ABOUT = {
  * Put photos in /public/images/church as WebP.
  */
 export type Deacon = { title: string; name: string; image?: string };
-export const DIACONATE: Deacon[] = [];
+export const DIACONATE: Deacon[] = [
+  { title: "Dn.", name: "Wasiu Samuel Adeyemi" },
+  { title: "Dn.", name: "Oluwakayode Alfred Oyediran" },
+  { title: "Dn.", name: "Michael Olumide Ibiloro" },
+  { title: "Dn.", name: "Adesakin 'Seyi Aderibigbe" },
+  { title: "Dn.", name: "Oluwabukola Reuben Oyediran" },
+  { title: "Dns.", name: "Martha Oluwanifemi Farayola" },
+  { title: "Dns.", name: "Ifeoluwa Okikiola Tayo-Oke" },
+];
 
 export const MINISTRIES = [
   {
