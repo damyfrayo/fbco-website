@@ -79,9 +79,10 @@ export default async function Leadership({ detailed = false }: { detailed?: bool
                 <h3 className="font-display text-4xl md:text-5xl">The Diaconate</h3>
               </div>
             </BlurReveal>
-            <ul className="grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 lg:grid-cols-4">
+            {/* Flex-wrap (not grid) so an incomplete last row is centred */}
+            <ul className="flex flex-wrap justify-center gap-x-5 gap-y-10">
               {deacons.map((d) => (
-                <li key={d.name}>
+                <li key={d.name} className="w-[calc((100%-1.25rem)/2)] sm:w-[calc((100%-2.5rem)/3)] lg:w-[calc((100%-3.75rem)/4)]">
                   <BlurReveal>
                     <div className="relative aspect-4/5 overflow-hidden rounded-3xl bg-tint-blue">
                       {d.photo ? (
