@@ -170,19 +170,19 @@ export const ABOUT = {
 /**
  * The Diaconate: the church's deacons and deaconesses, shown under "Our leadership".
  * The section stays hidden until at least one entry is added. Example:
- *   { title: "Dn.", name: "Samuel Adeyemi", image: CH("deacon-samuel-adeyemi") },
+ *   { title: "Dn.", name: "Samuel Adeyemi", image: CH("deacon-samuel-adeyemi-white") },
  *   { title: "Dns.", name: "Grace Okafor" },   // no photo yet: shows initials
  * Put photos in /public/images/church as WebP.
  */
 export type Deacon = { title: string; name: string; image?: string };
 export const DIACONATE: Deacon[] = [
-  { title: "Dn.", name: "Wasiu Samuel Adeyemi", image: CH("deacon-wasiu-adeyemi") },
-  { title: "Dn.", name: "Oluwakayode Alfred Oyediran", image: CH("deacon-oluwakayode-oyediran") },
-  { title: "Dn.", name: "Michael Olumide Ibiloro", image: CH("deacon-michael-ibiloro") },
-  { title: "Dn.", name: "Adesakin 'Seyi Aderibigbe", image: CH("deacon-seyi-aderibigbe") },
-  { title: "Dn.", name: "Oluwabukola Reuben Oyediran", image: CH("deacon-oluwabukola-oyediran") },
-  { title: "Dns.", name: "Martha Oluwanifemi Farayola", image: CH("deaconess-martha-farayola") },
-  { title: "Dns.", name: "Ifeoluwa Okikiola Tayo-Oke", image: CH("deaconess-ifeoluwa-tayo-oke") },
+  { title: "Dn.", name: "Wasiu Samuel Adeyemi", image: CH("deacon-wasiu-adeyemi-white") },
+  { title: "Dn.", name: "Oluwakayode Alfred Oyediran", image: CH("deacon-oluwakayode-oyediran-white") },
+  { title: "Dn.", name: "Michael Olumide Ibiloro", image: CH("deacon-michael-ibiloro-white") },
+  { title: "Dn.", name: "Adesakin 'Seyi Aderibigbe", image: CH("deacon-seyi-aderibigbe-white") },
+  { title: "Dn.", name: "Oluwabukola Reuben Oyediran", image: CH("deacon-oluwabukola-oyediran-white") },
+  { title: "Dns.", name: "Martha Oluwanifemi Farayola", image: CH("deaconess-martha-farayola-white") },
+  { title: "Dns.", name: "Ifeoluwa Okikiola Tayo-Oke", image: CH("deaconess-ifeoluwa-tayo-oke-white") },
 ];
 
 export const MINISTRIES = [

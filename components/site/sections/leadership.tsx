@@ -100,8 +100,12 @@ export default async function Leadership({ detailed = false }: { detailed?: bool
                         </div>
                       )}
                     </div>
-                    <p className="mt-4 font-display text-2xl leading-tight md:text-[1.7rem]">
-                      {d.title} {d.name}
+                    {/* Two lines on every card: title and first names, then the surname */}
+                    <p className="mt-4 font-display text-[0.95rem] leading-[1.15] sm:text-lg lg:text-[1.3rem] xl:text-[1.45rem]">
+                      <span className="block whitespace-nowrap">
+                        {d.title} {d.name.split(" ").slice(0, -1).join(" ")}
+                      </span>
+                      <span className="block text-highlight">{d.name.split(" ").slice(-1)}</span>
                     </p>
                   </BlurReveal>
                 </li>
